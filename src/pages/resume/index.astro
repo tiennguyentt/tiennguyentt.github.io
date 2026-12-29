@@ -4,99 +4,73 @@ import { RESUME_PDF } from '../../consts';
 import { withBase } from '../../lib/url';
 
 const pdfHref = withBase(RESUME_PDF);
+
+const keyResults = [
+  {
+    title: 'Dispatch AI',
+    items: [
+      ['86.88 s to 59.54 s', 'dispatch ETA error, bike'],
+      ['106.35 s to 71.61 s', 'dispatch ETA error, car'],
+      ['11.3% lower', 'actual arrival time in Hanoi'],
+      ['8.5% lower', 'actual arrival time in Ho Chi Minh City'],
+      ['26.06% to 22.07%', 'driver cancellations after accept, Hanoi'],
+    ],
+  },
+  {
+    title: 'AI services and customers',
+    items: [
+      ['207 ms to 7 ms', 'pickup ETA latency'],
+      ['40% to 32.5%', 'pickup ETA error (MAPE)'],
+      ['170 to 3K TPS', 'pickup ETA throughput'],
+      ['6,000 calls a day', 'scored by AI'],
+      ['up to 90%', 'accuracy of AI call scoring'],
+      ['5 to 10 times', 'faster merchant onboarding with AI menu extraction'],
+      ['16.46% to 12.29%', 'rider cancellation rate, Hanoi'],
+    ],
+  },
+];
 ---
 
 <BaseLayout
   title="Resume"
-  description="AI Product Lead with seven years in product across fintech, payments, insurance and consumer products. Builds AI platforms and agentic workflows with an eval-first approach."
+  description="Resume of Tien Nguyen, AI Product Lead. Experience at Green SM, Colonial Surety, Hoookie and Olmo Technology, with key results and skills."
 >
   <section class="page-head section resume-actions">
-    <p class="eyebrow">Resume</p>
     <h1>Tien Nguyen</h1>
-    <p class="lead">
-      AI Product Lead | AI Product Manager | AI Platform PM | Technical Product Owner
-    </p>
-    <p class="lead">Eval-first AI platforms, AI agents, agent orchestration, fintech payments</p>
+    <p class="resume-headline">AI Product Lead</p>
+    <ul class="resume-contact">
+      <li>Ho Chi Minh City, Vietnam</li>
+      <li><a href="mailto:tiennguyentthao@gmail.com">tiennguyentthao@gmail.com</a></li>
+      <li><a href="tel:+84963351586">+84 963 351 586</a></li>
+    </ul>
+    <ul class="resume-contact">
+      <li><a href="https://www.linkedin.com/in/tiennguyenthithao/">LinkedIn</a></li>
+      <li><a href="https://github.com/tiennguyentt">GitHub</a></li>
+    </ul>
     <div class="action-row">
-      <a class="button" href={pdfHref} data-astro-reload download="Tien-Nguyen-CV.pdf"
-        >Download PDF</a
-      >
+      <a class="button" href={pdfHref} download="Tien-Nguyen-CV.pdf">Download PDF</a>
     </div>
   </section>
 
-  <section class="section resume-sheet" data-pagefind-body>
-    <p class="resume-contact">
-      Ho Chi Minh City ·{' '}
-      <a href="mailto:tiennguyentthao@gmail.com">tiennguyentthao@gmail.com</a>
-      ·{' '}
-      <a href="tel:+84963351586">+84 963 351 586</a>
-      ·{' '}
-      <a href="https://www.linkedin.com/in/tiennguyenthithao/">LinkedIn</a>
-      ·{' '}
-      <a href="https://github.com/tiennguyentt">GitHub</a>
-      ·{' '}
-      <a href="https://tiennguyentt.github.io/">tiennguyentt.github.io</a>
-    </p>
-
+  <section class="section resume-sheet">
     <h2>Summary</h2>
     <p class="resume-lead">
       AI Product Lead with seven years in product across fintech, payments, insurance and consumer
-      products. I build AI platforms and agentic workflows with an eval-first approach: an agent or
-      model change ships only after it passes LLM evaluation, a human approval gate and a
-      verification gate. At Green SM, an enterprise EV mobility platform in 9 markets, I led product
-      for an agentic operations platform, a model gateway with fail-closed data rules, and AI
-      services for the payment, dispatch and fraud domains. Before that, I led an emergency PCI
-      payment gateway cutover across three live platforms.
+      products. Builds AI platforms and agentic workflows where every agent or model change passes
+      LLM evaluation, a human approval gate and a verification gate before release. At Green SM, an
+      enterprise EV mobility platform in 9 markets, led product for an agentic operations platform,
+      a model gateway with fail-closed data rules, and AI services for the payment, dispatch and
+      fraud domains. Before that, led an emergency PCI payment gateway cutover across three live
+      platforms.
     </p>
-
-    <h2>Key results</h2>
-    <p class="resume-job__meta">
-      Green SM platform results. Some predate my start and are the baseline I build on.
-    </p>
-    <p class="resume-lead">
-      <strong>Dispatch AI.</strong> 86.88 s to 59.54 s dispatch ETA error, bike; 106.35 s to 71.61 s,
-      car; 11.3% lower actual arrival time in Hanoi and 8.5% lower in Ho Chi Minh City; 26.06% to 22.07%
-      driver cancellations after accept, Hanoi.
-    </p>
-    <p class="resume-lead">
-      <strong>AI services and customers.</strong> 207 ms to 7 ms pickup ETA latency; 40% to 32.5% pickup
-      ETA error (MAPE); 170 to 3K TPS pickup ETA throughput; 6,000 calls a day scored by AI, up to 90%
-      accuracy; 5 to 10 times faster merchant onboarding with AI menu extraction; 16.46% to 12.29% rider
-      cancellation rate, Hanoi.
-    </p>
-
-    <h2>Skills</h2>
-    <ul class="resume-skills-list">
-      <li>
-        <strong>Product management.</strong> 0-to-1 AI products, product strategy, roadmap, prioritization,
-        PRD, BRD, SRS, user stories, acceptance criteria, stakeholder management, cross-functional delivery
-      </li>
-      <li>
-        <strong>AI platforms and agents.</strong> Multi-agent orchestration, agent design, RAG and embeddings,
-        model gateway, AI memory and retrieval, MCP and tool use, API requirements
-      </li>
-      <li>
-        <strong>AI evaluation and governance.</strong> LLM evaluation (evals), success criteria, release
-        gates, guardrails, human-in-the-loop approval, verification gates, audit logs, simulation and
-        replay, shadow mode, A/B testing, post-launch monitoring, LLM cost and latency tradeoffs
-      </li>
-      <li>
-        <strong>Fintech and payments.</strong> PCI payment systems, payment gateway migration, wallet,
-        KYC/AML, insurance product flows
-      </li>
-      <li><strong>Product tools.</strong> Jira, Confluence, Figma, Notion, Slack, GitHub</li>
-      <li>
-        <strong>AI prototyping (AI-assisted coding).</strong> Claude Code, Codex, OpenAI API, Whisper,
-        Streamlit, Vercel, prompt and spec design
-      </li>
-    </ul>
 
     <h2>Experience</h2>
-    <article class="resume-job">
-      <h3>Green SM - Lead Product Owner, AI Platforms and Agent Orchestration</h3>
+    <article class="resume-job" id="green-sm">
+      <h3>Green SM</h3>
+      <p class="resume-job__role">Lead Product Owner, AI Platforms and Agent Orchestration</p>
       <p class="resume-job__meta">
         Enterprise EV mobility (9 markets, 16M monthly active ride-hailing users) · Full-time · Jul
-        2026-Present
+        2026 - Present
       </p>
       <ul>
         <li>
@@ -133,9 +107,10 @@ const pdfHref = withBase(RESUME_PDF);
     </article>
 
     <article class="resume-job">
-      <h3>Colonial Surety Company - Product Engineering</h3>
+      <h3>Colonial Surety Company</h3>
+      <p class="resume-job__role">Product Engineering</p>
       <p class="resume-job__meta">
-        B2C and B2B insurtech, surety bonds, payments · Contract · Feb 2026-Jul 2026
+        B2C and B2B insurtech, surety bonds, payments · Contract · Feb 2026 - Jul 2026
       </p>
       <ul>
         <li>
@@ -155,8 +130,9 @@ const pdfHref = withBase(RESUME_PDF);
     </article>
 
     <article class="resume-job">
-      <h3>Hoookie - Product Manager</h3>
-      <p class="resume-job__meta">Web3 and fintech · Full-time · Vietnam · 2023-2026</p>
+      <h3>Hoookie</h3>
+      <p class="resume-job__role">Product Manager</p>
+      <p class="resume-job__meta">Web3 and fintech · Full-time · Vietnam · 2023 - 2026</p>
       <ul>
         <li>
           Led requirements for a US cross-chain payments network with a 400 ms settlement target, a
@@ -175,8 +151,9 @@ const pdfHref = withBase(RESUME_PDF);
     </article>
 
     <article class="resume-job">
-      <h3>Olmo Technology - Product Owner</h3>
-      <p class="resume-job__meta">Social e-commerce · Full-time · 2022-2023</p>
+      <h3>Olmo Technology</h3>
+      <p class="resume-job__role">Product Owner</p>
+      <p class="resume-job__meta">Social e-commerce · Full-time · 2022 - 2023</p>
       <ul>
         <li>
           Raised bookings 30% by reworking the mobile booking flow and cutting payment time. Shipped
@@ -191,8 +168,9 @@ const pdfHref = withBase(RESUME_PDF);
     </article>
 
     <article class="resume-job">
-      <h3>4/10 Fire Protection Trading Service - Associate Product Manager</h3>
-      <p class="resume-job__meta">ERP · Full-time · 2019-2022</p>
+      <h3>4/10 Fire Protection Trading Service</h3>
+      <p class="resume-job__role">Associate Product Manager</p>
+      <p class="resume-job__meta">ERP · Full-time · 2019 - 2022</p>
       <ul>
         <li>
           Built front-end ERP modules for 6 months, then moved into business analysis, resource
@@ -201,32 +179,77 @@ const pdfHref = withBase(RESUME_PDF);
       </ul>
     </article>
 
+    <h2 id="key-results">Key results</h2>
+    <p class="resume-job__meta">Green SM platform results</p>
+    {
+      keyResults.map((group) => (
+        <div class="resume-results">
+          <h3>{group.title}</h3>
+          <ul>
+            {group.items.map(([metric, label]) => (
+              <li>
+                <strong>{metric}</strong> {label}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+
     <h2>Selected projects</h2>
     <ul class="resume-demos">
       <li>
-        <strong>Knowledge Engine</strong>
-        (<a href="https://github.com/tiennguyentt/knowledge-engine">code</a>,{' '}
-        <a href="https://tienntt-knowledge-engine.streamlit.app/">demo</a>). An agent-operated
+        <strong>Knowledge Engine</strong>{' '}(<a
+          href="https://github.com/tiennguyentt/knowledge-engine">Code</a
+        >,{' '}
+        <a href="https://tienntt-knowledge-engine.streamlit.app/">Demo</a>). An agent-operated
         pipeline that turns meeting transcripts into a source-linked wiki. It checks for conflicts,
         grades specs and requires human sign-off before engineering handoff. It is a synthetic
         rebuild of a real workflow from my job.
       </li>
       <li>
-        <strong>Agent plugins</strong>
-        (<a href="https://github.com/tiennguyentt/agent-plugins">code</a>). Six plugins for Claude
-        Code and Codex, including eval-writer, which turns quality requirements into measurable
-        success criteria and an evaluation design for LLM features.
+        <strong>Agent plugins</strong>{' '}(<a href="https://github.com/tiennguyentt/agent-plugins"
+          >Code</a
+        >). Six plugins for Claude Code and Codex, including eval-writer, which turns quality
+        requirements into measurable success criteria and an evaluation design for LLM features.
       </li>
       <li>
-        <strong>Sport Quant</strong>
-        (<a href="https://github.com/tiennguyentt/sport-quant">code</a>,{' '}
-        <a href="https://tienntt-sport-quant.streamlit.app/">demo</a>). A prediction-market terminal
+        <strong>Sport Quant</strong>{' '}(<a href="https://github.com/tiennguyentt/sport-quant"
+          >Code</a
+        >,{' '}
+        <a href="https://tienntt-sport-quant.streamlit.app/">Demo</a>). A prediction-market terminal
         where Elo and Dixon-Coles models score the edge. Deterministic code caps each position at
         1%, and the language model cannot override it.
       </li>
     </ul>
 
-    <h2>Education</h2>
+    <h2>Skills</h2>
+    <ul class="resume-skills-list">
+      <li>
+        <strong>Product management.</strong> 0-to-1 AI products, product strategy, roadmap, prioritization,
+        PRD, BRD, SRS, user stories, acceptance criteria, stakeholder management, cross-functional delivery
+      </li>
+      <li>
+        <strong>AI platforms and agents.</strong> Multi-agent orchestration, agent design, RAG and embeddings,
+        model gateway, AI memory and retrieval, MCP and tool use, API requirements
+      </li>
+      <li>
+        <strong>AI evaluation and governance.</strong> LLM evaluation (evals), success criteria, release
+        gates, guardrails, human-in-the-loop approval, verification gates, audit logs, simulation and
+        replay, shadow mode, A/B testing, post-launch monitoring, LLM cost and latency tradeoffs
+      </li>
+      <li>
+        <strong>Fintech and payments.</strong> PCI payment systems, payment gateway migration, wallet,
+        KYC/AML, insurance product flows
+      </li>
+      <li><strong>Product tools.</strong> Jira, Confluence, Figma, Notion, Slack, GitHub</li>
+      <li>
+        <strong>AI prototyping (AI-assisted coding).</strong> Claude Code, Codex, OpenAI API, Whisper,
+        Streamlit, Vercel, prompt and spec design
+      </li>
+    </ul>
+
+    <h2>Education and certifications</h2>
     <ul class="resume-skills-list">
       <li>Anthropic: Claude Code 101, AI Fluency, Agent Skills, Subagents, 2026</li>
       <li>Product School: AI Product Certification, 2025</li>
@@ -237,110 +260,113 @@ const pdfHref = withBase(RESUME_PDF);
 </BaseLayout>
 
 <style>
-  .resume-actions.page-head {
-    max-width: 40rem;
-    padding-block: clamp(1.15rem, 3vw, 1.85rem) 0.65rem;
-  }
-
-  .resume-actions h1 {
-    margin-bottom: 0.3rem;
-    font-size: clamp(1.7rem, 3.6vw, 2.25rem);
-    letter-spacing: -0.04em;
-    line-height: 1.08;
-  }
-
-  .resume-actions .lead {
-    font-size: 1.02rem;
-  }
-
-  .resume-actions .action-row {
-    margin-top: 0.85rem;
-  }
-
-  .resume-sheet.section {
-    max-width: 40rem;
-    padding-top: 1.15rem;
-    padding-bottom: clamp(3rem, 6vw, 5rem);
+  .resume-headline {
+    margin: 0 0 0.6rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.4;
   }
 
   .resume-contact {
-    margin: 0 0 1rem;
-    padding-bottom: 0.7rem;
-    border-bottom: var(--hairline);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
     color: var(--color-muted);
     font-size: 0.9rem;
-    line-height: 1.45;
+    line-height: 1.4;
   }
 
-  .resume-contact a[href^='tel:'] {
+  .resume-contact li {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
     white-space: nowrap;
   }
 
-  .resume-lead {
-    margin: 0 0 0.35rem;
+  .resume-contact a,
+  .resume-demos a {
+    display: inline-block;
+    padding-block: 6px;
     color: var(--color-text);
-    font-size: 1rem;
-    line-height: 1.5;
+    text-decoration: underline;
+    text-decoration-color: var(--color-line-strong);
+    text-underline-offset: 0.2em;
+  }
+
+  .resume-demos a {
+    margin-block: -6px;
+  }
+
+  .resume-sheet.section {
+    padding-top: 0;
+    padding-bottom: 4rem;
   }
 
   .resume-sheet h2 {
-    margin: 1.35rem 0 0.45rem;
-    color: var(--color-text);
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    line-height: 1.2;
-    text-transform: uppercase;
-  }
-
-  .resume-job {
-    margin: 0 0 1.15rem;
-    padding-top: 0.7rem;
+    margin: 2.5rem 0 0.9rem;
+    padding-top: 1.5rem;
     border-top: var(--hairline);
   }
 
-  .resume-job:first-of-type {
-    padding-top: 0;
-    border-top: 0;
+  .resume-lead {
+    margin: 0;
+    line-height: 1.65;
+  }
+
+  .resume-results h3 {
+    margin: 1.25rem 0 0.4rem;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .resume-job {
+    margin: 0 0 1.75rem;
+  }
+
+  .resume-job:last-of-type {
+    margin-bottom: 0;
   }
 
   .resume-job h3 {
     margin: 0;
-    font-size: 1.02rem;
+    font-size: 1.0625rem;
     font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.25;
-  }
-
-  .resume-job__meta {
-    margin: 0.2rem 0 0.4rem;
-    color: var(--color-muted);
-    font-size: 0.84rem;
+    letter-spacing: -0.01em;
     line-height: 1.35;
   }
 
-  .resume-job ul,
-  .resume-demos,
-  .resume-skills-list {
-    margin: 0;
-    padding-left: 1.1rem;
-    color: var(--color-text);
-  }
-
-  .resume-job li,
-  .resume-demos li,
-  .resume-skills-list li {
-    margin: 0.32rem 0;
+  .resume-job__role {
+    margin: 0.1rem 0 0;
     line-height: 1.5;
   }
 
-  .resume-demos,
-  .resume-skills-list {
+  .resume-job__meta {
+    margin: 0.25rem 0 0.6rem;
     color: var(--color-muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
   }
 
-  .resume-demos strong,
-  .resume-skills-list strong {
+  .resume-job ul,
+  .resume-results ul,
+  .resume-demos,
+  .resume-skills-list {
+    margin: 0;
+    padding-left: 1.15rem;
     color: var(--color-text);
+  }
+
+  .resume-sheet li {
+    margin: 0.45rem 0;
+    line-height: 1.6;
+  }
+
+  .resume-sheet strong {
+    font-weight: 600;
   }
 </style>

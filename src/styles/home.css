@@ -1,0 +1,96 @@
+.home-hero.page-head {
+  padding-bottom: 1rem;
+}
+
+.hero-name {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.hero-name strong {
+  font-weight: 600;
+}
+
+.hero-location {
+  margin: 0 0 1.25rem;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.hero-proof {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.home-section.section {
+  padding-block: 3rem 0.5rem;
+}
+
+.home-section.section:last-child {
+  padding-bottom: 2.5rem;
+}
+
+.row .results-note {
+  margin: 1.25rem 0 0.4rem;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.results {
+  margin: 0 0 0.75rem;
+  padding-left: 1.15rem;
+}
+
+.results li {
+  margin: 0.3rem 0;
+  line-height: 1.55;
+}
+
+.results strong {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.job {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.15rem 1.5rem;
+  padding: 1rem 0;
+  border-top: var(--hairline);
+}
+
+.job__company {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.job__role,
+.job__dates {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.job__dates {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.home-more {
+  margin: 1rem 0 0;
+  padding-top: 1rem;
+  border-top: var(--hairline);
+}
+
+@media (max-width: 560px) {
+  .job {
+    flex-direction: column;
+  }
+}

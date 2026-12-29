@@ -34,5 +34,4 @@ jobs:
       - name: Type-check
         run: npm run check
       - name: Build
-        # Also exercises the postbuild Pagefind index step.
         run: npm run build

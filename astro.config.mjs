@@ -1,25 +1,28 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
-import { unified } from '@astrojs/markdown-remark';
-import { remarkReadingTime } from './remark-reading-time.mjs';
+
+const pages = ['/', '/resume/'];
+
+/** @type {Record<string, string>} */
+const redirects = Object.fromEntries(
+  [
+    '/work',
+    '/works',
+    '/works/knowledge-engine',
+    '/works/colonial-delivery',
+    '/works/sport-quant',
+    '/works/recon',
+    '/works/gelato-agentic-ops',
+    '/about',
+    '/blog',
+    '/search',
+  ].map((path) => [path, '/']),
+);
 
 export default defineConfig({
   site: 'https://tiennguyentt.github.io',
   base: '/',
-  integrations: [mdx(), sitemap()],
-  markdown: {
-    processor: unified({
-      remarkPlugins: [remarkReadingTime],
-    }),
-    shikiConfig: {
-      themes: {
-        light: 'github-light',
-        dark: 'github-light',
-      },
-      defaultColor: false,
-      wrap: true,
-    },
-  },
+  redirects,
+  integrations: [sitemap({ filter: (page) => pages.includes(new URL(page).pathname) })],
 });
