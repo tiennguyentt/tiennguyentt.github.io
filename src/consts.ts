@@ -4,7 +4,7 @@ export const SITE = {
   locale: 'en',
   title: 'Tien Nguyen',
   description:
-    'AI Product Lead with seven years in product across fintech, payments, insurance and consumer products. I build AI platforms and agentic workflows with an eval-first approach.',
+    'AI Product Lead with seven years in product across fintech, payments, insurance and consumer products. Builds AI platforms and agentic workflows with an eval-first approach.',
   rssDescription: 'Notes and case studies from Tien Nguyen.',
   ogImage: '/og/site/portfolio.png',
   author: 'Tien Nguyen',
