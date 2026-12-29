@@ -4,7 +4,7 @@ import StructuredData from '../components/StructuredData.astro';
 import ProductScene from '../components/ProductScene.astro';
 import { getCollection } from 'astro:content';
 import { withBase } from '../lib/url';
-import { RESUME_PAGE, SITE } from '../consts';
+import { RESUME_PAGE, SITE, SOCIAL_LINKS } from '../consts';
 import { t } from '../i18n';
 
 const works = (await getCollection('works')).sort((a, b) => {
@@ -41,6 +41,9 @@ const demos = [
     : []),
 ];
 
+const linkedInHref = SOCIAL_LINKS.find((link) => link.icon === 'linkedin')?.href;
+const emailHref = SOCIAL_LINKS.find((link) => link.icon === 'email')?.href;
+
 const site = Astro.site ?? new URL(Astro.url.origin);
 const personSchema = {
   '@context': 'https://schema.org',
@@ -70,50 +73,63 @@ const personSchema = {
 <BaseLayout title="AI Product Lead" description={SITE.description}>
   <StructuredData slot="head" schema={personSchema} />
 
-  <section class="hero hero--role section">
-    <p class="kicker">Tien Nguyen · Ho Chi Minh City</p>
-    <h1>AI Product Lead</h1>
-    <p class="lead">Eval-first AI platforms, AI agents, agent orchestration, fintech payments</p>
-    <div class="action-row" aria-label={t('home.primaryLinks')}>
-      <a class="button" href={withBase(RESUME_PAGE)}>View resume</a>
-      <a class="button button--ghost" href={withBase('/works/')}>Selected work</a>
-      <a class="text-link" href="https://www.linkedin.com/in/tiennguyenthithao/">LinkedIn</a>
+  <section class="hero hero--home section">
+    <div class="hero-home__copy">
+      <p class="kicker">Tien Nguyen · Ho Chi Minh City</p>
+      <h1>AI Product Lead</h1>
+      <p class="hero-home__now">AI platforms and agent orchestration at Green SM.</p>
+      <p class="lead">
+        Lead Product Owner for shared AI services and an advisory-first agentic operations platform.
+        Eval-first: a change ships only after LLM evaluation, human approval and a verification
+        gate.
+      </p>
+      <div class="action-row" aria-label={t('home.primaryLinks')}>
+        <a class="button" href={withBase(RESUME_PAGE)}>View resume</a>
+        {
+          linkedInHref && (
+            <a class="button button--ghost" href={linkedInHref}>
+              LinkedIn
+            </a>
+          )
+        }
+      </div>
     </div>
-    <dl class="proof-row" aria-label="Career highlights">
-      <div>
-        <dt>+30% bookings</dt>
-        <dd>Reworked mobile booking and payment flows at Olmo</dd>
-      </div>
-      <div>
-        <dt>PCI cutover</dt>
-        <dd>Moved three live Colonial platforms from Transax to CardPointe</dd>
-      </div>
-      <div>
-        <dt>7 AI platforms</dt>
-        <dd>Shipped shared AI services for 7 AI platforms and 7 application teams at Green SM</dd>
-      </div>
-    </dl>
+    <aside class="proof-panel">
+      <h2 class="proof-panel__title">Proof</h2>
+      <dl aria-label="Career highlights">
+        <div>
+          <dt>7 AI platforms</dt>
+          <dd>Shipped shared AI services for 7 AI platforms and 7 application teams at Green SM</dd>
+        </div>
+        <div>
+          <dt>PCI cutover, 3 live platforms</dt>
+          <dd>Emergency Transax to CardPointe migration at Colonial Surety</dd>
+        </div>
+        <div>
+          <dt>+30% bookings</dt>
+          <dd>Reworked mobile booking and payment flows at Olmo</dd>
+        </div>
+      </dl>
+    </aside>
   </section>
 
   <section class="section demos-band" aria-label="Selected personal work">
     <div class="demos-intro">
-      <p class="kicker">Personal work</p>
-      <h2>Projects you can open</h2>
-      <p class="lead">Open a project. If a Streamlit app is asleep, use its wake-up button.</p>
+      <p class="kicker">Selected projects</p>
+      <h2>Work you can open</h2>
     </div>
     <div class="demo-sheet">
       <div class="demo-grid">
         {
           demos.map((demo) => (
             <a
-              class={`demo-card demo-card--${demo.kind}`}
+              class={`demo-card demo-card--compact demo-card--${demo.kind}`}
               href={demo.href}
               target={demo.external ? '_blank' : undefined}
               rel={demo.external ? 'noopener noreferrer' : undefined}
-              aria-label={`${demo.title}. ${demo.external ? 'Open app' : 'Read project'}`}
             >
               <div class="demo-card__visual">
-                <ProductScene kind={demo.kind} />
+                <ProductScene kind={demo.kind} compact />
               </div>
               <div class="demo-card__bar">
                 <span>{demo.title}</span>
@@ -129,12 +145,14 @@ const personSchema = {
   <section class="section contact-band" aria-labelledby="contact-head">
     <p class="kicker">Contact</p>
     <h2 id="contact-head">Get in touch</h2>
-    <div class="action-row">
-      <a class="button" href="mailto:tiennguyentthao@gmail.com">Email</a>
-      <a class="button button--ghost" href="https://www.linkedin.com/in/tiennguyenthithao/"
-        >LinkedIn</a
-      >
-      <a class="text-link" href={withBase(RESUME_PAGE)}>View resume</a>
-    </div>
+    {
+      emailHref && (
+        <div class="action-row">
+          <a class="button" href={emailHref}>
+            Email
+          </a>
+        </div>
+      )
+    }
   </section>
 </BaseLayout>

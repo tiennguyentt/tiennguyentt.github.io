@@ -1,62 +1,100 @@
 ---
 import GelatoControlPlane from './GelatoControlPlane.astro';
 
+type SceneKind = 'knowledge' | 'sport' | 'recon' | 'gelato';
+
 interface Props {
-  kind: 'knowledge' | 'sport' | 'recon' | 'gelato';
+  kind: SceneKind;
+  compact?: boolean;
 }
 
-const { kind } = Astro.props;
+const { kind, compact = false } = Astro.props;
+
+const sceneClass = (variant: SceneKind) =>
+  ['scene', `scene--${variant}`, compact ? 'scene--compact' : ''].filter(Boolean).join(' ');
+
+const assertKind = (value: SceneKind): SceneKind => {
+  switch (value) {
+    case 'knowledge':
+    case 'sport':
+    case 'recon':
+    case 'gelato':
+      return value;
+    default: {
+      const _exhaustive: never = value;
+      throw new Error(`Unhandled product scene: ${_exhaustive}`);
+    }
+  }
+};
+
+const sceneKind = assertKind(kind);
 ---
 
 {
-  kind === 'knowledge' && (
-    <div class="scene scene--knowledge" aria-hidden="true">
+  sceneKind === 'knowledge' && (
+    <div class={sceneClass('knowledge')} aria-hidden="true">
       <p class="scene-kicker">Source-linked requirements</p>
       <p class="scene-lead">From meeting notes to a reviewed spec</p>
-      <ol class="scene-flow">
-        <li>
-          <span>01</span>Meeting transcript
-        </li>
-        <li>
-          <span>02</span>Wiki linked to sources
-        </li>
-        <li>
-          <span>03</span>Human sign-off
-        </li>
-      </ol>
+      {!compact && (
+        <ol class="scene-flow">
+          <li>
+            <span>01</span>Meeting transcript
+          </li>
+          <li>
+            <span>02</span>Wiki linked to sources
+          </li>
+          <li>
+            <span>03</span>Human sign-off
+          </li>
+        </ol>
+      )}
     </div>
   )
 }
 
 {
-  kind === 'sport' && (
-    <div class="scene scene--sport" aria-hidden="true">
+  sceneKind === 'sport' && (
+    <div class={sceneClass('sport')} aria-hidden="true">
       <p class="scene-kicker">Prediction-market research</p>
       <p class="scene-measure">
         1% <span>position cap</span>
       </p>
-      <p class="scene-note">
-        Elo and Dixon-Coles estimates. Fractional Kelly sizing. Code caps each position at 1%.
-      </p>
+      {!compact && (
+        <p class="scene-note">
+          Elo and Dixon-Coles estimates. Fractional Kelly sizing. Code caps each position at 1%.
+        </p>
+      )}
     </div>
   )
 }
 
 {
-  kind === 'recon' && (
-    <div class="scene scene--recon" aria-hidden="true">
+  sceneKind === 'recon' && (
+    <div class={sceneClass('recon')} aria-hidden="true">
       <p class="scene-kicker">Daily research report</p>
       <p class="scene-lead">Each item gets three scores</p>
-      <ul class="scene-checks">
-        <li>Relevance</li>
-        <li>Source credibility</li>
-        <li>Predictive weight</li>
-      </ul>
+      {!compact && (
+        <ul class="scene-checks">
+          <li>Relevance</li>
+          <li>Source credibility</li>
+          <li>Predictive weight</li>
+        </ul>
+      )}
     </div>
   )
 }
 
-{kind === 'gelato' && <GelatoControlPlane />}
+{
+  sceneKind === 'gelato' &&
+    (compact ? (
+      <div class={sceneClass('gelato')} aria-hidden="true">
+        <p class="scene-kicker">Personal research</p>
+        <p class="scene-lead">Agent routing with recorded checks</p>
+      </div>
+    ) : (
+      <GelatoControlPlane />
+    ))
+}
 
 <style>
   .scene {
@@ -83,6 +121,17 @@ const { kind } = Astro.props;
     background: var(--color-paper);
   }
 
+  .scene--gelato {
+    background: var(--color-paper);
+  }
+
+  .scene--compact {
+    min-height: 8.25rem;
+    justify-content: space-between;
+    gap: 0.55rem;
+    padding: 1rem 1.1rem 1.05rem;
+  }
+
   .scene-kicker {
     margin: 0;
     font-size: 0.75rem;
@@ -100,6 +149,12 @@ const { kind } = Astro.props;
     font-weight: 600;
     letter-spacing: -0.035em;
     line-height: 1.12;
+  }
+
+  .scene--compact .scene-lead {
+    max-width: 16ch;
+    font-size: 1.05rem;
+    line-height: 1.2;
   }
 
   .scene-flow,
@@ -152,6 +207,11 @@ const { kind } = Astro.props;
     font-weight: 600;
     letter-spacing: -0.07em;
     line-height: 0.95;
+  }
+
+  .scene--compact .scene-measure {
+    margin: 0;
+    font-size: 2.35rem;
   }
 
   .scene-measure span {
