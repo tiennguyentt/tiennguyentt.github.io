@@ -1,15 +1,8 @@
-# Tien Nguyen — portfolio
+# Tien Nguyen portfolio
 
-Personal site for **Tien Nguyen**, AI Product Manager / Product Owner.
+Personal site for Tien Nguyen, AI Product Lead.
 
-Built on [Astro Keel](https://github.com/yuhan0/astro-keel) (MIT), restyled light-only for recruiter-facing case studies. Deployed on Vercel.
-
-## Stack
-
-- Astro 7 (static)
-- Content collections for case studies (`src/content/works`)
-- Light theme only (Fraunces + Public Sans, cool paper + teal accent)
-- Host: [portfolio-tienntt.vercel.app](https://portfolio-tienntt.vercel.app)
+The site has two pages, Home and Resume. Older paths for Work, About, Blog and Search redirect to Home.
 
 ## Local
 
@@ -23,13 +16,12 @@ npm run build
 npm run preview
 ```
 
-## Content
+## Files
 
-- Home / About / Work — primary IA
-- Case studies follow **Before → Decision → Outcome**
-- Resume PDF: `public/Tien-Nguyen-CV.pdf`
-- Live demos linked from Knowledge Engine, Recon, and Sport Quant
+- Home: `src/pages/index.astro`
+- Resume: `src/pages/resume/index.astro` and `public/Tien-Nguyen-CV.pdf`
+- Redirects and sitemap: `astro.config.mjs`
 
 ## Deploy
 
-Push to the linked GitHub repo; Vercel builds `npm run build` and serves `dist/`. Do not publish unfinished work without explicit approval.
+GitHub Pages builds the site on a push to `main`. Do not publish unfinished work without explicit approval.
