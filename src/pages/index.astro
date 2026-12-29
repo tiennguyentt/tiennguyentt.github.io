@@ -27,7 +27,7 @@ const projects: Project[] = [
   {
     id: 'knowledge-engine',
     title: 'Knowledge Engine',
-    text: 'An agent-operated pipeline that checks a product spec for conflicts, grades the spec and requires human sign-off before engineering handoff. This synthetic rebuild copies a real workflow from my job.',
+    text: 'An agent-operated pipeline that turns meeting transcripts into a source-linked wiki. It checks for conflicts, grades specs and requires human sign-off before engineering handoff. It is a synthetic rebuild of a real workflow from my job.',
     code: 'https://github.com/tiennguyentt/knowledge-engine',
     demo: 'https://tienntt-knowledge-engine.streamlit.app/',
     shot: {
@@ -96,11 +96,11 @@ const personSchema = {
 
   <header class="page-head section home-hero">
     <p class="hero-name"><strong>{SITE.title}</strong>, {SITE.role}</p>
-    <h1>I ship AI agents only after evaluation and human approval.</h1>
-    <p class="hero-location">Ho Chi Minh City, Vietnam (UTC+7). Works remotely.</p>
+    <h1>I don't ship an agent or model change until it passes evaluation and human approval.</h1>
+    <p class="hero-location">Ho Chi Minh City, Vietnam (UTC+7). Open to remote roles.</p>
     <p class="hero-proof">
-      At Green SM, an EV mobility company in 9 markets, I shipped the shared AI services that 7 AI
-      platforms use.
+      At Green SM, an enterprise EV mobility platform in 9 markets, I shipped shared AI services for
+      7 AI platforms.
     </p>
     <div class="action-row">
       <a class="button" href={withBase(RESUME_PAGE)}>View resume</a>
@@ -128,7 +128,10 @@ const personSchema = {
           Shipped a multi-agent analytics system where 5 specialist agents answer data questions
           through typed tools.
         </p>
-        <p>Ran agent release loops across 4 autonomy stages.</p>
+        <p>
+          Ran agent release loops across 4 autonomy stages. Every policy or model change goes
+          through simulation, replay, shadow mode, canary rollout and A/B tests first.
+        </p>
         <p class="results-note">Green SM platform results</p>
         <ul class="results">
           {
@@ -140,7 +143,7 @@ const personSchema = {
           }
         </ul>
         <div class="row-links">
-          <a class="row-link" href={withBase(`${RESUME_PAGE}#green-sm`)}>Read the full role</a>
+          <a class="row-link" href={withBase(`${RESUME_PAGE}#green-sm`)}>Full role on the resume</a>
         </div>
       </article>
       {
@@ -202,7 +205,7 @@ const personSchema = {
       }
     </ul>
     <p class="home-more">
-      <a class="row-link" href={withBase(RESUME_PAGE)}>Read the full resume</a>
+      <a class="row-link" href={withBase(RESUME_PAGE)}>Full resume</a>
     </p>
   </section>
 </BaseLayout>
