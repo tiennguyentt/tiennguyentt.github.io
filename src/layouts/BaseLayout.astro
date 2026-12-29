@@ -15,11 +15,18 @@ interface Props {
   description?: string;
   ogType?: 'website' | 'article';
   image?: string;
+  home?: boolean;
 }
 
 const siteName = SITE.title;
 
-const { title = siteName, description = SITE.description, ogType = 'website', image } = Astro.props;
+const {
+  title = siteName,
+  description = SITE.description,
+  ogType = 'website',
+  image,
+  home = false,
+} = Astro.props;
 
 const siteBase = Astro.site ?? new URL(Astro.url.origin);
 const canonicalURL = new URL(Astro.url.pathname, siteBase);
@@ -34,7 +41,7 @@ const isActive = (href: string) => {
 ---
 
 <!doctype html>
-<html lang={locale} data-theme="light">
+<html lang={locale} data-theme="light" class:list={[home && 'layout-home']}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
@@ -79,7 +86,7 @@ const isActive = (href: string) => {
       <div class="site-header__inner">
         <a class="brand" href={withBase('/')} aria-label={t('nav.brandHome', { site: siteName })}>
           <BrandLogo />
-          <span class="visually-hidden">{siteName}</span>
+          <span class:list={['brand-name', !home && 'visually-hidden']}>{siteName}</span>
         </a>
         <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
           <span class="nav-toggle__icon" aria-hidden="true"></span>
@@ -87,11 +94,22 @@ const isActive = (href: string) => {
         </button>
         <nav class="site-nav" id="site-nav" aria-label={t('nav.label')}>
           {
-            NAV_ITEMS.map((item) => (
-              <a href={withBase(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
-                {navLabel(item)}
-              </a>
-            ))
+            home ? (
+              <>
+                <a href="#cases">Case studies</a>
+                <a href="#skills">Skills</a>
+                <a href="#about">About</a>
+              </>
+            ) : (
+              NAV_ITEMS.map((item) => (
+                <a
+                  href={withBase(item.href)}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                >
+                  {navLabel(item)}
+                </a>
+              ))
+            )
           }
           <a
             class="site-nav__resume"
