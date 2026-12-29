@@ -11,6 +11,16 @@ export const SITE = {
   footerText: 'Tien Nguyen · AI Product Lead',
 } as const;
 
+export const PAGE_DESCRIPTION = {
+  home: SITE.description,
+  resume:
+    'Resume of Tien Nguyen, AI Product Lead. Eval-first AI platforms, agent orchestration, and fintech payments at Green SM, Colonial Surety, Hoookie, and Olmo.',
+  about:
+    'About Tien Nguyen. AI Product Lead with seven years in product across fintech, payments, insurance and consumer products.',
+  works:
+    'Selected work by Tien Nguyen: Knowledge Engine, Sport Quant, Recon, Colonial Surety delivery, and Gelato design.',
+} as const;
+
 export const RESUME_PDF = '/Tien-Nguyen-CV.pdf' as const;
 export const RESUME_PAGE = '/resume/' as const;
 
@@ -64,7 +74,7 @@ export type NavItem =
   | { href: string; labelKey: UIKey; label?: never };
 
 export const NAV_ITEMS: readonly NavItem[] = [
-  { href: '/', label: 'Home' },
   { href: '/works/', label: 'Work' },
   { href: '/about/', label: 'About' },
+  { href: '/resume/', label: 'Resume' },
 ];

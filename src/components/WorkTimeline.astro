@@ -8,13 +8,18 @@ interface Props {
 }
 
 const { works } = Astro.props;
+
+const statusLabel = (work: CollectionEntry<'works'>): string => {
+  if (work.id.startsWith('gelato')) return 'Design';
+  if (work.data.link) return 'Hosted app';
+  return 'Case study';
+};
 ---
 
 <ol class="work-grid">
   {
     works.map((work) => {
-      const hasHostedApp = Boolean(work.data.link);
-      const href = work.data.link ?? withBase(`/works/${work.id}/`);
+      const href = withBase(`/works/${work.id}/`);
 
       return (
         <li class="work-grid__item">
@@ -23,21 +28,17 @@ const { works } = Astro.props;
               <time datetime={work.data.publishDate.toISOString()}>
                 {formatDate(work.data.publishDate, 'short')}
               </time>
-              <span>{hasHostedApp ? 'Hosted app' : 'In progress'}</span>
+              <span>{statusLabel(work)}</span>
             </div>
             <h2>
-              <a
-                href={href}
-                target={hasHostedApp ? '_blank' : undefined}
-                rel={hasHostedApp ? 'noopener noreferrer' : undefined}
-              >
-                {work.data.title}
-              </a>
+              <a href={href}>{work.data.title}</a>
             </h2>
             <p>{work.data.description}</p>
-            {hasHostedApp && (
-              <p>
-                <a href={withBase(`/works/${work.id}/`)}>Read project</a>
+            {work.data.link && (
+              <p class="work-grid__app">
+                <a href={work.data.link} target="_blank" rel="noopener noreferrer">
+                  Open app
+                </a>
               </p>
             )}
             <p class="work-grid__tags">{work.data.tech.slice(0, 3).join(' · ')}</p>

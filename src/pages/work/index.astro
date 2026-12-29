@@ -1,0 +1,19 @@
+---
+import { withBase } from '../../lib/url';
+
+const dest = withBase('/works/');
+const canonical = new URL(dest, Astro.site ?? Astro.url.origin).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0;url=${dest}`} />
+    <link rel="canonical" href={canonical} />
+    <title>Redirecting to Work</title>
+  </head>
+  <body>
+    <p>This page moved to <a href={dest}>Work</a>.</p>
+  </body>
+</html>

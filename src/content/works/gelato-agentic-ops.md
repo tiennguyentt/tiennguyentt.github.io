@@ -5,7 +5,7 @@ tech:
   - Agent orchestration
   - Route gates
   - Decision logs
-order: 4
+order: 5
 publishDate: 2026-09-01
 ---
 

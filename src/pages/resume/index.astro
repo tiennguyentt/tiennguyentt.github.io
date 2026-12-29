@@ -1,20 +1,20 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { RESUME_PDF } from '../../consts';
+import { PAGE_DESCRIPTION, RESUME_PDF } from '../../consts';
 import { withBase } from '../../lib/url';
 
 const pdfHref = withBase(RESUME_PDF);
 ---
 
-<BaseLayout
-  title="Resume"
-  description="AI Product Lead with seven years in product across fintech, payments, insurance and consumer products. Builds AI platforms and agentic workflows with an eval-first approach."
->
+<BaseLayout title="Resume" description={PAGE_DESCRIPTION.resume}>
   <section class="page-head section resume-actions">
     <p class="eyebrow">Resume</p>
     <h1>Tien Nguyen</h1>
-    <p class="lead">
-      AI Product Lead | AI Product Manager | AI Platform PM | Technical Product Owner
+    <p class="lead resume-headline">
+      <span class="resume-headline__main">AI Product Lead</span>
+      <span class="resume-headline__rest"
+        >AI Product Manager | AI Platform PM | Technical Product Owner</span
+      >
     </p>
     <p class="lead">Eval-first AI platforms, AI agents, agent orchestration, fintech payments</p>
     <div class="action-row">
@@ -30,12 +30,15 @@ const pdfHref = withBase(RESUME_PDF);
       <a href="mailto:tiennguyentthao@gmail.com">tiennguyentthao@gmail.com</a>
       ·{' '}
       <a href="tel:+84963351586">+84 963 351 586</a>
-      ·{' '}
-      <a href="https://www.linkedin.com/in/tiennguyenthithao/">LinkedIn</a>
-      ·{' '}
-      <a href="https://github.com/tiennguyentt">GitHub</a>
-      ·{' '}
-      <a href="https://tiennguyentt.github.io/">tiennguyentt.github.io</a>
+      {' '}
+      <span class="resume-contact__web">
+        ·{' '}
+        <a href="https://www.linkedin.com/in/tiennguyenthithao/">LinkedIn</a>
+        ·{' '}
+        <a href="https://github.com/tiennguyentt">GitHub</a>
+        ·{' '}
+        <a href="https://tiennguyentt.github.io/">tiennguyentt.github.io</a>
+      </span>
     </p>
 
     <h2>Summary</h2>
@@ -53,17 +56,23 @@ const pdfHref = withBase(RESUME_PDF);
     <p class="resume-job__meta">
       Green SM platform results. Some predate my start and are the baseline I build on.
     </p>
-    <p class="resume-lead">
-      <strong>Dispatch AI.</strong> 86.88 s to 59.54 s dispatch ETA error, bike; 106.35 s to 71.61 s,
-      car; 11.3% lower actual arrival time in Hanoi and 8.5% lower in Ho Chi Minh City; 26.06% to 22.07%
-      driver cancellations after accept, Hanoi.
-    </p>
-    <p class="resume-lead">
-      <strong>AI services and customers.</strong> 207 ms to 7 ms pickup ETA latency; 40% to 32.5% pickup
-      ETA error (MAPE); 170 to 3K TPS pickup ETA throughput; 6,000 calls a day scored by AI, up to 90%
-      accuracy; 5 to 10 times faster merchant onboarding with AI menu extraction; 16.46% to 12.29% rider
-      cancellation rate, Hanoi.
-    </p>
+    <p class="resume-lead"><strong>Dispatch AI.</strong></p>
+    <ul>
+      <li><strong>86.88 s to 59.54 s</strong> dispatch ETA error, bike</li>
+      <li><strong>106.35 s to 71.61 s</strong>, car</li>
+      <li><strong>11.3% lower</strong> actual arrival time in Hanoi</li>
+      <li><strong>8.5% lower</strong> in Ho Chi Minh City</li>
+      <li><strong>26.06% to 22.07%</strong> driver cancellations after accept, Hanoi</li>
+    </ul>
+    <p class="resume-lead"><strong>AI services and customers.</strong></p>
+    <ul>
+      <li><strong>207 ms to 7 ms</strong> pickup ETA latency</li>
+      <li><strong>40% to 32.5%</strong> pickup ETA error (MAPE)</li>
+      <li><strong>170 to 3K TPS</strong> pickup ETA throughput</li>
+      <li><strong>6,000 calls a day</strong> scored by AI, up to 90% accuracy</li>
+      <li><strong>5 to 10 times</strong> faster merchant onboarding with AI menu extraction</li>
+      <li><strong>16.46% to 12.29%</strong> rider cancellation rate, Hanoi</li>
+    </ul>
 
     <h2>Skills</h2>
     <ul class="resume-skills-list">
@@ -244,9 +253,25 @@ const pdfHref = withBase(RESUME_PDF);
 
   .resume-actions h1 {
     margin-bottom: 0.3rem;
-    font-size: clamp(1.7rem, 3.6vw, 2.25rem);
+    font-size: 2.75rem;
     letter-spacing: -0.04em;
     line-height: 1.08;
+  }
+
+  .resume-headline {
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .resume-headline__main {
+    color: var(--color-text);
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  .resume-headline__rest {
+    color: var(--color-muted);
+    font-size: 0.98rem;
   }
 
   .resume-actions .lead {
@@ -272,7 +297,16 @@ const pdfHref = withBase(RESUME_PDF);
     line-height: 1.45;
   }
 
+  .resume-contact a {
+    display: inline-block;
+    padding-block: 6px;
+  }
+
   .resume-contact a[href^='tel:'] {
+    white-space: nowrap;
+  }
+
+  .resume-contact__web {
     white-space: nowrap;
   }
 
@@ -284,13 +318,17 @@ const pdfHref = withBase(RESUME_PDF);
   }
 
   .resume-sheet h2 {
-    margin: 1.35rem 0 0.45rem;
+    margin: 2.5rem 0 0.45rem;
     color: var(--color-text);
-    font-size: 0.78rem;
+    font-size: 0.875rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     line-height: 1.2;
     text-transform: uppercase;
+  }
+
+  .resume-sheet h2:first-of-type {
+    margin-top: 1.35rem;
   }
 
   .resume-job {
@@ -319,6 +357,17 @@ const pdfHref = withBase(RESUME_PDF);
     line-height: 1.35;
   }
 
+  .resume-sheet > ul {
+    margin: 0 0 0.75rem;
+    padding-left: 1.1rem;
+    color: var(--color-text);
+  }
+
+  .resume-sheet > ul li {
+    margin: 0.32rem 0;
+    line-height: 1.5;
+  }
+
   .resume-job ul,
   .resume-demos,
   .resume-skills-list {
@@ -342,5 +391,10 @@ const pdfHref = withBase(RESUME_PDF);
   .resume-demos strong,
   .resume-skills-list strong {
     color: var(--color-text);
+  }
+
+  .resume-demos a {
+    display: inline-block;
+    padding-block: 6px;
   }
 </style>

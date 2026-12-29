@@ -70,7 +70,7 @@ html.layout-home {
   margin: 0 0 1.75rem;
   color: var(--color-muted);
   font-size: 1.15rem;
-  font-style: italic;
+  font-style: normal;
   line-height: 1.55;
 }
 
@@ -108,7 +108,7 @@ html.layout-home {
   margin: 0.3rem 0 0;
   color: var(--color-muted);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   line-height: 1.35;
@@ -120,36 +120,8 @@ html.layout-home {
   gap: 0.65rem;
 }
 
-.folio-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
+.folio-links .button {
   min-height: 2.75rem;
-  padding: 0.5rem 1rem;
-  border: 1.5px solid var(--color-line);
-  border-radius: var(--radius-control);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-}
-
-.folio-btn:hover {
-  color: var(--color-text);
-  background: var(--color-soft);
-}
-
-.folio-btn--solid {
-  border-color: var(--color-ink);
-  background: var(--color-ink);
-  color: var(--color-surface);
-}
-
-.folio-btn--solid:hover {
-  background: var(--color-text);
-  color: var(--color-surface);
 }
 
 .folio-section {
@@ -221,6 +193,11 @@ html.layout-home {
   letter-spacing: 0.05em;
 }
 
+.folio-card p,
+.folio-note {
+  max-width: 68ch;
+}
+
 .folio-card p {
   margin: 0 0 0.85rem;
   font-size: 1rem;
@@ -271,7 +248,7 @@ html.layout-home {
   margin: 0.25rem 0 0;
   color: var(--color-muted);
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   line-height: 1.35;
@@ -290,7 +267,7 @@ html.layout-home {
   background: var(--color-bg);
   color: var(--color-muted);
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
 }
 
@@ -344,59 +321,27 @@ html.layout-home {
 }
 
 @media (max-width: 760px) {
-  .layout-home .nav-toggle {
-    display: none;
-  }
-
-  .layout-home .site-nav {
-    display: flex;
-    position: static;
-    top: auto;
-    right: auto;
-    width: auto;
-    padding: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-  }
-
-  .layout-home .site-nav a {
-    min-height: 2.75rem;
-    padding: 0.35rem 0.15rem;
-    border-top: 0;
-  }
-
-  .layout-home .site-nav a + a {
-    border-top: 0;
-  }
-
-  .layout-home .site-nav .site-nav__resume {
-    display: inline-flex;
-  }
-
-  .layout-home .header-cta {
-    display: none;
-  }
-
   .folio-stats,
   .folio-metrics {
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: none;
   }
 
   .folio-stat,
   .folio-metric {
-    border-right: 0;
+    border-right: 1px solid var(--color-line);
     border-bottom: 1px solid var(--color-line);
   }
 
-  .folio-stat:last-child,
-  .folio-metric:last-child {
-    border-bottom: 0;
+  .folio-stat:nth-child(2n),
+  .folio-metric:nth-child(2n) {
+    border-right: 0;
   }
 
-  .folio-card__head {
-    flex-direction: column;
-    gap: 0.35rem;
+  .folio-stat:nth-last-child(-n + 2),
+  .folio-metric:nth-last-child(-n + 2) {
+    border-bottom: 0;
   }
 
   .folio-skills {
@@ -405,10 +350,6 @@ html.layout-home {
 }
 
 @media (max-width: 480px) {
-  .layout-home .brand-name {
-    display: none;
-  }
-
   .folio-hero h1 {
     max-width: none;
   }

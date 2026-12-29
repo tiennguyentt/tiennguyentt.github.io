@@ -8,6 +8,7 @@ tech:
   - Streamlit
 link: https://tienntt-sport-quant.streamlit.app/
 repo: https://github.com/tiennguyentt/sport-quant
+thumbnail: ./sport-quant.png
 order: 2
 publishDate: 2025-09-01
 ---
@@ -29,6 +30,4 @@ I built **Sport Quant** with separate scoring, sizing, and risk checks:
 
 ## Outcome
 
-- Hosted app: [tienntt-sport-quant.streamlit.app](https://tienntt-sport-quant.streamlit.app/)
-- Source: [github.com/tiennguyentt/sport-quant](https://github.com/tiennguyentt/sport-quant)
 - Code rejects positions above the 1% cap. The language model cannot change that rule.

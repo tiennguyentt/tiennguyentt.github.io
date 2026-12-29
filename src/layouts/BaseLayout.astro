@@ -4,7 +4,7 @@ import '@fontsource-variable/jetbrains-mono/wght.css';
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import { withBase } from '../lib/url';
-import { NAV_ITEMS, RESUME_PAGE, SITE } from '../consts';
+import { NAV_ITEMS, SITE } from '../consts';
 import { locale, navLabel, t } from '../i18n';
 import CodeCopy from '../components/CodeCopy.astro';
 import SocialLinks from '../components/SocialLinks.astro';
@@ -82,11 +82,12 @@ const isActive = (href: string) => {
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <div class="site-header__inner">
         <a class="brand" href={withBase('/')} aria-label={t('nav.brandHome', { site: siteName })}>
           <BrandLogo />
-          <span class:list={['brand-name', !home && 'visually-hidden']}>{siteName}</span>
+          <span class="brand-name">{siteName}</span>
         </a>
         <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
           <span class="nav-toggle__icon" aria-hidden="true"></span>
@@ -94,38 +95,17 @@ const isActive = (href: string) => {
         </button>
         <nav class="site-nav" id="site-nav" aria-label={t('nav.label')}>
           {
-            home ? (
-              <>
-                <a href="#cases">Case studies</a>
-                <a href="#skills">Skills</a>
-                <a href="#about">About</a>
-              </>
-            ) : (
-              NAV_ITEMS.map((item) => (
-                <a
-                  href={withBase(item.href)}
-                  aria-current={isActive(item.href) ? 'page' : undefined}
-                >
-                  {navLabel(item)}
-                </a>
-              ))
-            )
+            NAV_ITEMS.map((item) => (
+              <a href={withBase(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
+                {navLabel(item)}
+              </a>
+            ))
           }
-          <a
-            class="site-nav__resume"
-            href={withBase(RESUME_PAGE)}
-            aria-current={isActive(RESUME_PAGE) ? 'page' : undefined}>Resume</a
-          >
         </nav>
-        <a
-          class="header-cta"
-          href={withBase(RESUME_PAGE)}
-          aria-current={isActive(RESUME_PAGE) ? 'page' : undefined}>Resume</a
-        >
       </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <slot />
     </main>
 

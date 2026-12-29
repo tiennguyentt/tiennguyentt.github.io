@@ -7,11 +7,11 @@ tech:
   - PCI
   - B2B SSO
   - Product ownership
-order: 5
+order: 4
 publishDate: 2026-02-01
 ---
 
-## Work
+## What I did
 
 1. Led a PCI payment gateway cutover from Transax to CardPointe across three live platforms after the previous gateway shut down.
 2. Designed one application flow for seven insurance products, including eligibility rules, shared claims, and partial-failure cases.

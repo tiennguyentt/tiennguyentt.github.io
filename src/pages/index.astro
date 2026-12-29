@@ -3,14 +3,13 @@ import '../styles/home.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StructuredData from '../components/StructuredData.astro';
 import { withBase } from '../lib/url';
-import { SITE, SOCIAL_LINKS } from '../consts';
+import { PAGE_DESCRIPTION, RESUME_PAGE, SITE, SOCIAL_LINKS } from '../consts';
 
 const linkedInHref = SOCIAL_LINKS.find((link) => link.icon === 'linkedin')?.href;
-const githubHref = SOCIAL_LINKS.find((link) => link.icon === 'github')?.href;
 
 const stats = [
   { value: '7', label: 'AI platforms' },
-  { value: '3', label: 'PCI live platforms' },
+  { value: '3', label: 'Live platforms in PCI cutover' },
   { value: '+30%', label: 'bookings at Olmo' },
   { value: '16M', label: 'Green SM monthly users' },
 ] as const;
@@ -104,9 +103,14 @@ const cases = [
       { value: '170 to 3K TPS', label: 'pickup ETA throughput' },
       { value: '86.88 s to 59.54 s', label: 'dispatch ETA error' },
     ],
-    note: 'Green SM platform results. Some predate my start.',
+    note: 'Green SM platform results. Some predate my start and are the baseline I build on.',
     chips: ['Model gateway', 'RAG', 'Agent orchestration', 'Eval gates', 'Fail-closed routing'],
-    links: [] as { href: string; label: string; external?: boolean; solid?: boolean }[],
+    links: [{ href: withBase(RESUME_PAGE), label: 'See results in resume' }] as {
+      href: string;
+      label: string;
+      external?: boolean;
+      primary?: boolean;
+    }[],
   },
   {
     id: 'knowledge-engine',
@@ -122,13 +126,8 @@ const cases = [
     links: [
       {
         href: withBase('/works/knowledge-engine/'),
-        label: 'Read the case study ->',
-        solid: true,
-      },
-      {
-        href: 'https://tienntt-knowledge-engine.streamlit.app/',
-        label: 'Try live demo',
-        external: true,
+        label: 'Read the case study',
+        primary: true,
       },
     ],
   },
@@ -143,14 +142,7 @@ const cases = [
     metrics: [],
     note: '',
     chips: ['Elo / Dixon-Coles', 'Fractional Kelly', 'Risk gates', 'Streamlit'],
-    links: [
-      { href: withBase('/works/sport-quant/'), label: 'Read the case study ->', solid: true },
-      {
-        href: 'https://tienntt-sport-quant.streamlit.app/',
-        label: 'Try live demo',
-        external: true,
-      },
-    ],
+    links: [{ href: withBase('/works/sport-quant/'), label: 'Read the case study', primary: true }],
   },
   {
     id: 'agent-plugins',
@@ -166,9 +158,9 @@ const cases = [
     links: [
       {
         href: 'https://github.com/tiennguyentt/agent-plugins',
-        label: 'View the code ->',
+        label: 'View the code',
         external: true,
-        solid: true,
+        primary: true,
       },
     ],
   },
@@ -200,7 +192,7 @@ const personSchema = {
 };
 ---
 
-<BaseLayout title="AI Product Lead" description={SITE.description} home>
+<BaseLayout title="AI Product Lead" description={PAGE_DESCRIPTION.home} home>
   <StructuredData slot="head" schema={personSchema} />
 
   <header class="folio-hero">
@@ -225,21 +217,15 @@ const personSchema = {
         }
       </dl>
       <div class="folio-links">
+        <a class="button" href={withBase(RESUME_PAGE)}>View resume</a>
         {
-          githubHref && (
+          linkedInHref && (
             <a
-              class="folio-btn folio-btn--solid"
-              href={githubHref}
+              class="button button--ghost"
+              href={linkedInHref}
               target="_blank"
               rel="noopener noreferrer"
             >
-              github/tiennguyentt
-            </a>
-          )
-        }
-        {
-          linkedInHref && (
-            <a class="folio-btn" href={linkedInHref} target="_blank" rel="noopener noreferrer">
               LinkedIn
             </a>
           )
@@ -285,7 +271,7 @@ const personSchema = {
                 <div class="folio-card__links">
                   {entry.links.map((link) => (
                     <a
-                      class:list={['folio-btn', link.solid && 'folio-btn--solid']}
+                      class:list={['button', !link.primary && 'button--ghost']}
                       href={link.href}
                       target={link.external ? '_blank' : undefined}
                       rel={link.external ? 'noopener noreferrer' : undefined}
@@ -304,7 +290,7 @@ const personSchema = {
 
   <section class="folio-section" id="skills" aria-labelledby="skills-label">
     <div class="folio-wrap">
-      <h2 class="folio-label" id="skills-label">Expertise</h2>
+      <h2 class="folio-label" id="skills-label">Skills</h2>
       <div class="folio-skills">
         {
           skills.map((group) => (
@@ -328,9 +314,7 @@ const personSchema = {
       <div class="folio-about">
         <p>
           AI Product Lead with seven years in product across fintech, payments, insurance and
-          consumer products. I build AI platforms and agentic workflows with an eval-first approach:
-          an agent or model change ships only after it passes LLM evaluation, a human approval gate
-          and a verification gate.
+          consumer products.
         </p>
         <p>
           At Green SM, an enterprise EV mobility platform in 9 markets, I led product for an agentic
