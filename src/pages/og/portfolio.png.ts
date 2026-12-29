@@ -40,8 +40,21 @@ export const GET: APIRoute = async () => {
           {
             type: 'div',
             props: {
-              style: { marginTop: 28, fontSize: 36, lineHeight: 1.4, color: '#59636b' },
-              children: `${SITE.role} for AI platforms and AI agents`,
+              style: {
+                display: 'flex',
+                flexDirection: 'column',
+                marginTop: 28,
+                fontSize: 36,
+                lineHeight: 1.4,
+                color: '#59636b',
+              },
+              children: [
+                { type: 'div', props: { children: `${SITE.role}.` } },
+                {
+                  type: 'div',
+                  props: { children: 'AI platforms, AI agents and fintech payments.' },
+                },
+              ],
             },
           },
         ],

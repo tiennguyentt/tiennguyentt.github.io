@@ -2,7 +2,7 @@ export const SITE = {
   title: 'Tien Nguyen',
   role: 'AI Product Lead',
   description:
-    'Tien Nguyen leads product for AI platforms and AI agents at Green SM. She is based in Ho Chi Minh City, Vietnam, and is open to remote roles.',
+    'Tien Nguyen, AI Product Lead. Lead Product Owner for AI platforms and agent orchestration at Green SM. Ho Chi Minh City, Vietnam. Open to remote roles.',
   ogImage: '/og/portfolio.png',
 } as const;
 
