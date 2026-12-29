@@ -7,6 +7,7 @@ import StructuredData from '../components/StructuredData.astro';
 import { withBase } from '../lib/url';
 import { RESUME_PAGE, SITE, SOCIAL_LINKS } from '../consts';
 import knowledgeEngine from '../assets/works/knowledge-engine.png';
+import sportQuant from '../assets/works/sport-quant.png';
 
 interface Project {
   id: string;
@@ -41,6 +42,10 @@ const projects: Project[] = [
     text: 'A prediction-market terminal where deterministic code caps each position at 1%, and the language model cannot override that cap.',
     code: 'https://github.com/tiennguyentt/sport-quant',
     demo: 'https://tienntt-sport-quant.streamlit.app/',
+    shot: {
+      src: sportQuant,
+      alt: 'Sport Quant showing match predictions and a note that the deterministic gate decides the bet',
+    },
   },
 ];
 
@@ -96,7 +101,7 @@ const personSchema = {
 
   <header class="page-head section home-hero">
     <p class="hero-name"><strong>{SITE.title}</strong>, {SITE.role}</p>
-    <h1>Enterprise AI platforms and agents</h1>
+    <h1>Agentic AI platforms for enterprise</h1>
     <p class="hero-location">Ho Chi Minh City, Vietnam (UTC+7). Open to remote roles.</p>
     <p class="hero-proof">
       Lead Product Owner at Green SM, an enterprise EV mobility platform in 9 markets. Shipped
