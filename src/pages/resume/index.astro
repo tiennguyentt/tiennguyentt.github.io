@@ -8,12 +8,15 @@ const pdfHref = withBase(RESUME_PDF);
 
 <BaseLayout
   title="Resume"
-  description="Tien Nguyen - Product Manager across payments, consumer products, and agentic operations."
+  description="AI Product Lead with seven years in product across fintech, payments, insurance and consumer products. Builds AI platforms and agentic workflows with an eval-first approach."
 >
   <section class="page-head section resume-actions">
     <p class="eyebrow">Resume</p>
     <h1>Tien Nguyen</h1>
-    <p class="lead">Product Manager | Payments, consumer products, and applied AI</p>
+    <p class="lead">
+      AI Product Lead | AI Product Manager | AI Platform PM | Technical Product Owner
+    </p>
+    <p class="lead">Eval-first AI platforms, AI agents, agent orchestration, fintech payments</p>
     <div class="action-row">
       <a class="button" href={pdfHref} data-astro-reload download="Tien-Nguyen-CV.pdf"
         >Download PDF</a
@@ -30,39 +33,101 @@ const pdfHref = withBase(RESUME_PDF);
       ·{' '}
       <a href="https://www.linkedin.com/in/tiennguyenthithao/">LinkedIn</a>
       ·{' '}
+      <a href="https://github.com/tiennguyentt">GitHub</a>
+      ·{' '}
       <a href="https://tiennguyentt.github.io/">tiennguyentt.github.io</a>
     </p>
 
     <h2>Summary</h2>
     <p class="resume-lead">
-      Product manager and technical product owner with seven years across fintech, payments,
-      insurance, consumer products, and enterprise operations. At Colonial Surety, I led a PCI
-      payment gateway cutover across three live platforms. At Olmo, changes to mobile booking and
-      payment flows raised bookings 30%. At Green SM, I own requirements for agentic operations,
-      including ReAct agents, orchestration, and human approval before execution.
+      AI Product Lead with seven years in product across fintech, payments, insurance and consumer
+      products. I build AI platforms and agentic workflows with an eval-first approach: an agent or
+      model change ships only after it passes LLM evaluation, a human approval gate and a
+      verification gate. At Green SM, an enterprise EV mobility platform in 9 markets, I led product
+      for an agentic operations platform, a model gateway with fail-closed data rules, and AI
+      services for the payment, dispatch and fraud domains. Before that, I led an emergency PCI
+      payment gateway cutover across three live platforms.
     </p>
+
+    <h2>Key results</h2>
+    <p class="resume-job__meta">
+      Green SM platform results. Some predate my start and are the baseline I build on.
+    </p>
+    <p class="resume-lead">
+      <strong>Dispatch AI.</strong> 86.88 s to 59.54 s dispatch ETA error, bike; 106.35 s to 71.61 s,
+      car; 11.3% lower actual arrival time in Hanoi and 8.5% lower in Ho Chi Minh City; 26.06% to 22.07%
+      driver cancellations after accept, Hanoi.
+    </p>
+    <p class="resume-lead">
+      <strong>AI services and customers.</strong> 207 ms to 7 ms pickup ETA latency; 40% to 32.5% pickup
+      ETA error (MAPE); 170 to 3K TPS pickup ETA throughput; 6,000 calls a day scored by AI, up to 90%
+      accuracy; 5 to 10 times faster merchant onboarding with AI menu extraction; 16.46% to 12.29% rider
+      cancellation rate, Hanoi.
+    </p>
+
+    <h2>Skills</h2>
+    <ul class="resume-skills-list">
+      <li>
+        <strong>Product management.</strong> 0-to-1 AI products, product strategy, roadmap, prioritization,
+        PRD, BRD, SRS, user stories, acceptance criteria, stakeholder management, cross-functional delivery
+      </li>
+      <li>
+        <strong>AI platforms and agents.</strong> Multi-agent orchestration, agent design, RAG and embeddings,
+        model gateway, AI memory and retrieval, MCP and tool use, API requirements
+      </li>
+      <li>
+        <strong>AI evaluation and governance.</strong> LLM evaluation (evals), success criteria, release
+        gates, guardrails, human-in-the-loop approval, verification gates, audit logs, simulation and
+        replay, shadow mode, A/B testing, post-launch monitoring, LLM cost and latency tradeoffs
+      </li>
+      <li>
+        <strong>Fintech and payments.</strong> PCI payment systems, payment gateway migration, wallet,
+        KYC/AML, insurance product flows
+      </li>
+      <li><strong>Product tools.</strong> Jira, Confluence, Figma, Notion, Slack, GitHub</li>
+      <li>
+        <strong>AI prototyping (AI-assisted coding).</strong> Claude Code, Codex, OpenAI API, Whisper,
+        Streamlit, Vercel, prompt and spec design
+      </li>
+    </ul>
 
     <h2>Experience</h2>
     <article class="resume-job">
-      <h3>Green SM - Technical Product Owner, Agent Orchestration &amp; Harness Engineering</h3>
+      <h3>Green SM - Lead Product Owner, AI Platforms and Agent Orchestration</h3>
       <p class="resume-job__meta">
-        Agentic Ops Platform · Applied AI · Full-time · Jul 2026-Present
+        Enterprise EV mobility (9 markets, 16M monthly active ride-hailing users) · Full-time · Jul
+        2026-Present
       </p>
       <ul>
         <li>
-          Own product requirements for an advisory-first Agentic Ops Platform. Fleet signals inform
-          anomaly detection and recommendations; proposed actions require policy checks and human
-          approval before execution.
+          Shipped shared AI services (model gateway, RAG and embeddings, decision logs, API
+          contracts) for 7 AI platforms and 7 application teams: pricing, matching, dispatch, fraud,
+          safety, personalization and merchant AI.
         </li>
         <li>
-          Specify shared AI services and agent patterns, including a model gateway with fail-closed
-          data classification, RAG and embeddings, ReAct agents, multi-agent orchestration,
-          knowledge-graph tools, and auditable decision logs.
+          Launched an advisory-first agentic operations platform covering 4 upstream domains, built
+          for millions of trips and orders a day, 30-second signal freshness and 100 ms entity
+          lookup. Every action runs through approved typed tools and needs policy checks and human
+          approval.
         </li>
         <li>
-          Define agent release and ops loops: agentic SDLC with gated remediation, simulation/replay
-          before policy or model changes, and an ops console for exceptions, capacity, and decision
-          history.
+          Rolled out an agentic SDLC with 6 agent roles and 4 risk tiers. The top two tiers need
+          human approval.
+        </li>
+        <li>
+          Shipped a multi-agent analytics system where 5 specialist agents answer data questions
+          through typed tools instead of raw Text-to-SQL. Agent work is released only after an
+          approval gate and a verification gate pass.
+        </li>
+        <li>
+          Ran agent release loops across 4 autonomy stages. Every policy or model change goes
+          through simulation, replay, shadow mode, canary rollout and A/B tests first, and is
+          monitored for drift after launch.
+        </li>
+        <li>
+          Launched fail-closed model gateway routing that sends requests by data sensitivity and
+          weighs cost between frontier APIs and self-hosted models. Raw personal data stays on
+          self-hosted models.
         </li>
       </ul>
     </article>
@@ -70,20 +135,21 @@ const pdfHref = withBase(RESUME_PDF);
     <article class="resume-job">
       <h3>Colonial Surety Company - Product Engineering</h3>
       <p class="resume-job__meta">
-        B2B fintech, insurance, payments · Contract · Feb 2026-Jul 2026
+        B2C and B2B insurtech, surety bonds, payments · Contract · Feb 2026-Jul 2026
       </p>
       <ul>
         <li>
-          Traced requirements to source transcripts and required sign-off on changes in a regulated
-          US insurer.
+          Led an emergency PCI payment cutover from Transax to CardPointe across 3 live platforms
+          after the primary gateway shut down.
         </li>
         <li>
-          Led an emergency PCI payment cutover from Transax to CardPointe across three live
-          platforms after the primary gateway shut down.
+          Designed 7 insurance products in one application flow, with knockout rules, shared claims
+          and partial-failure cases.
         </li>
+        <li>Turned ambiguous CTO direction into a B2B single sign-on BRD for 2 user types.</li>
         <li>
-          Designed seven insurance products in one flow (knockout rules, shared claims,
-          partial-failure cases). Wrote the B2B SSO BRD for two user types and partner sessions.
+          Owned the controls on an agent-operated product workflow at a regulated US insurer. Traced
+          requirements back to source transcripts and required sign-off on changes.
         </li>
       </ul>
     </article>
@@ -93,17 +159,17 @@ const pdfHref = withBase(RESUME_PDF);
       <p class="resume-job__meta">Web3 and fintech · Full-time · Vietnam · 2023-2026</p>
       <ul>
         <li>
-          Led requirements for a US payments network targeting 400 ms cross-chain settlement,
-          including a non-custodial wallet with KYC/AML and fiat-to-crypto bridging.
+          Led requirements for a US cross-chain payments network with a 400 ms settlement target, a
+          non-custodial wallet, KYC/AML and fiat-to-crypto bridging.
         </li>
         <li>
-          Owned roadmap, backlog, and Scrum for an autonomous on-chain prediction-market fund. In a
-          two-month backtest, a simulated $10K portfolio reached $23.7K; these were not live
-          returns.
+          Owned the roadmap for a prediction-market fund run by an autonomous AI agent. Defined its
+          model inputs, outputs and evaluation rubric, and scored predictions against ground truth
+          before release. A two-month backtest (simulated, not live) returned 137%.
         </li>
         <li>
-          Shipped aVault and aLink (USDC strategies, token-gated mispricing terminal, Telegram
-          toolkit). Built the fund loop: score edge, cap risk, paper-trade, then settle scores.
+          Shipped 2 products, aVault and aLink, covering USDC strategies, a mispricing terminal and
+          a Telegram toolkit.
         </li>
       </ul>
     </article>
@@ -113,13 +179,14 @@ const pdfHref = withBase(RESUME_PDF);
       <p class="resume-job__meta">Social e-commerce · Full-time · 2022-2023</p>
       <ul>
         <li>
-          Raised bookings 30% by reworking mobile booking and cutting payment time. Shipped
-          livestream gifting and live-booking.
+          Raised bookings 30% by reworking the mobile booking flow and cutting payment time. Shipped
+          livestream gifting and live booking.
         </li>
         <li>
           Led a 12-person Scrum team that launched a livestream app in 6 months and an e-commerce
           platform in 4 months.
         </li>
+        <li>Ran onsite customer discovery with sellers to shape personas and the backlog.</li>
       </ul>
     </article>
 
@@ -128,53 +195,43 @@ const pdfHref = withBase(RESUME_PDF);
       <p class="resume-job__meta">ERP · Full-time · 2019-2022</p>
       <ul>
         <li>
-          Built front-end ERP modules for 6 months, then moved from full-stack engineering into BA
-          and Associate Product Manager ownership of resource management and quality control.
+          Built front-end ERP modules for 6 months, then moved into business analysis, resource
+          management and quality control.
         </li>
       </ul>
     </article>
 
-    <h2>Skills</h2>
-    <ul class="resume-skills-list">
-      <li>
-        <strong>AI systems:</strong> RAG, ReAct agents, multi-agent orchestration, persistent memory,
-        runtime controls
-      </li>
-      <li>
-        <strong>Governance:</strong> human-in-the-loop, evaluation thresholds, evidence checks, decision
-        logs
-      </li>
-      <li>
-        <strong>Product:</strong> roadmap, backlog, Scrum, BRD, SRS, PRD, acceptance checks, stakeholder
-        workshops
-      </li>
-      <li>
-        <strong>Domains:</strong> B2B fintech, insurance, payments, enterprise operations
-      </li>
-      <li><strong>Delivery:</strong> pilots, integrations, production rollout, PCI cutovers</li>
-    </ul>
-
-    <h2>Projects</h2>
+    <h2>Selected projects</h2>
     <ul class="resume-demos">
       <li>
-        <strong>Gelato.</strong> In-progress design mapping agent routing, checks, and human approval.
+        <strong>Knowledge Engine</strong>
+        (<a href="https://github.com/tiennguyentt/knowledge-engine">code</a>,{' '}
+        <a href="https://tienntt-knowledge-engine.streamlit.app/">demo</a>). An agent-operated
+        pipeline that turns meeting transcripts into a source-linked wiki. It checks for conflicts,
+        grades specs and requires human sign-off before engineering handoff. It is a synthetic
+        rebuild of a real workflow from my job.
       </li>
       <li>
-        <strong>Knowledge Engine.</strong> Meeting notes to sourced wiki; conflict flags; graded specs;
-        human sign-off before engineering.
+        <strong>Agent plugins</strong>
+        (<a href="https://github.com/tiennguyentt/agent-plugins">code</a>). Six plugins for Claude
+        Code and Codex, including eval-writer, which turns quality requirements into measurable
+        success criteria and an evaluation design for LLM features.
       </li>
       <li>
-        <strong>Recon.</strong> Daily research reports with sources and scores for relevance, credibility,
-        and predictive weight.
+        <strong>Sport Quant</strong>
+        (<a href="https://github.com/tiennguyentt/sport-quant">code</a>,{' '}
+        <a href="https://tienntt-sport-quant.streamlit.app/">demo</a>). A prediction-market terminal
+        where Elo and Dixon-Coles models score the edge. Deterministic code caps each position at
+        1%, and the language model cannot override it.
       </li>
     </ul>
 
     <h2>Education</h2>
     <ul class="resume-skills-list">
-      <li>Anthropic Claude Code and Agent Skills - 2026</li>
-      <li>Product School AI Product Certification - 2025</li>
-      <li>CoderSchool Full Stack Developer - 2019</li>
-      <li>HCMC University of Education, BA English - 2014</li>
+      <li>Anthropic: Claude Code 101, AI Fluency, Agent Skills, Subagents, 2026</li>
+      <li>Product School: AI Product Certification, 2025</li>
+      <li>CoderSchool: Full Stack Software Developer, 2019</li>
+      <li>Ho Chi Minh City University of Education: BA in English, 2014</li>
     </ul>
   </section>
 </BaseLayout>

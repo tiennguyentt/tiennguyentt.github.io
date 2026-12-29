@@ -1,281 +1,406 @@
 <!doctype html>
-<html lang="en">
+<html>
   <head>
     <meta charset="utf-8" />
-    <title>Tien Nguyen - Resume</title>
-    <!--
-      ATS contract (do not break):
-      - single column only (no CSS grid/flex for content columns)
-      - embedded font and real selectable text
-      - standard section names: Summary, Experience, Skills, Projects, Education
-      - dates as Mon YYYY-Mon YYYY or YYYY-YYYY or YYYY-Present (never Now/Prior/Recent)
-      - contact as plain text near top
-    -->
-    <link rel="stylesheet" href="./outfit-local.css" />
+    <title>Tien Nguyen - CV</title>
     <style>
       @page {
         size: A4;
-        margin: 10.5mm 12.5mm;
+        margin: 11mm 15mm;
       }
-
-      * {
-        box-sizing: border-box;
+      :root {
+        --navy: #1f3a5f;
+        --muted: #3f4752;
+        --meta: #4a5260;
       }
-
-      html,
       body {
+        font-family: 'Source Sans Pro', 'Liberation Sans', Arial, sans-serif;
+        font-size: 10.3pt;
+        line-height: 1.3;
+        color: #1c1c1c;
         margin: 0;
-        padding: 0;
-        background: #fffdf8;
-        color: #0b1117;
-        font-family: Outfit, Arial, Helvetica, sans-serif;
-        font-size: 9.2pt;
-        line-height: 1.31;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
+        font-variant-ligatures: none;
+        font-feature-settings:
+          'liga' 0,
+          'clig' 0;
       }
-
-      main {
-        max-width: 183mm;
-        margin: 0 auto;
-      }
-
-      h1 {
-        margin: 0 0 0.1rem;
-        font-size: 16.5pt;
-        font-weight: 700;
-        letter-spacing: -0.02em;
-        line-height: 1.1;
-      }
-
-      .role {
-        margin: 0 0 0.28rem;
-        font-size: 10.25pt;
-        font-weight: 500;
-      }
-
-      .contact {
-        margin: 0 0 0.42rem;
-        padding: 0 0 0.35rem;
-        border-bottom: 1px solid #b8bec1;
-        color: #2d3841;
-        font-size: 8.5pt;
-      }
-
-      .contact a {
-        color: #0b1117;
+      a {
+        color: inherit;
         text-decoration: none;
       }
-
-      .summary {
-        margin: 0 0 0.28rem;
-        color: #1b252e;
-        font-size: 9pt;
+      .proj a,
+      .contact a {
+        color: #1a56b8;
+        text-decoration: underline;
       }
-
+      h1 {
+        font-size: 23pt;
+        line-height: 1.1;
+        margin: 0 0 3px;
+        color: var(--navy);
+        font-weight: 700;
+        letter-spacing: 0.005em;
+      }
+      .headline {
+        margin: 0 0 1px;
+        font-size: 11pt;
+        font-weight: 600;
+        color: #1c1c1c;
+      }
+      .focus {
+        margin: 0 0 6px;
+        font-size: 10.3pt;
+        color: var(--muted);
+      }
+      .contact {
+        margin: 0;
+        font-size: 9.2pt;
+        line-height: 1.45;
+        color: var(--muted);
+      }
       h2 {
-        margin: 0.42rem 0 0.2rem;
-        color: #0b1117;
-        font-size: 10.25pt;
+        font-size: 10.6pt;
         font-weight: 700;
-        letter-spacing: 0;
-        text-transform: none;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--navy);
+        margin: 9px 0 4px;
+        padding-bottom: 2px;
+        border-bottom: 0.8pt solid var(--navy);
+        break-after: avoid;
+        page-break-after: avoid;
       }
-
-      .job {
-        margin: 0 0 0.32rem;
+      p {
+        margin: 2px 0;
       }
-
-      .job h3 {
-        margin: 0;
-        font-size: 9.5pt;
-        font-weight: 700;
-      }
-
-      .meta {
-        margin: 0.05rem 0 0.1rem;
-        color: #2d3841;
-        font-size: 8.5pt;
-      }
-
       ul {
-        margin: 0;
-        padding-left: 1.1rem;
+        margin: 4px 0 2px;
+        padding-left: 0;
+        list-style: none;
       }
-
       li {
-        margin: 0.08rem 0;
-        color: #1b252e;
-        font-size: 9pt;
+        margin: 2px 0;
+        padding-left: 14px;
+        text-indent: -14px;
       }
-
-      .block p {
-        margin: 0 0 0.14rem;
-        font-size: 9pt;
-        color: #1b252e;
+      li::before {
+        content: '\2022\00a0\00a0';
+        color: var(--navy);
       }
-
-      .block strong {
+      ul.skills li {
+        padding-left: 14px;
+        text-indent: -14px;
+        margin: 2px 0;
+      }
+      ul.skills li::before {
+        content: none;
+      }
+      .job {
+        margin-top: 7px;
+      }
+      li {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .job:first-of-type {
+        margin-top: 2px;
+      }
+      h3 {
+        font-size: 11pt;
         font-weight: 700;
+        margin: 0;
+        line-height: 1.3;
+        color: #111;
+      }
+      h3 .dom {
+        font-weight: 400;
+        color: var(--muted);
+      }
+      .title {
+        margin: 0;
+        font-weight: 600;
+        font-size: 10.3pt;
+      }
+      .meta {
+        margin: 0 0 2px;
+        font-size: 9.2pt;
+        color: var(--meta);
+      }
+      .nw {
+        white-space: nowrap;
+      }
+      .nums {
+        margin: 3px 0 0;
+        font-size: 10.3pt;
+        line-height: 1.3;
+        display: grid;
+        grid-template-columns: 1.08fr 0.92fr;
+        column-gap: 18px;
+        break-inside: avoid;
+      }
+      .nums li {
+        break-inside: avoid;
+      }
+      .nums1 p {
+        margin: 3px 0;
+        font-size: 10.3pt;
+        line-height: 1.3;
+      }
+      .nums1 .g {
+        color: var(--navy);
+      }
+      .nums .g {
+        margin-top: 0;
+      }
+      .nums .g {
+        font-weight: 700;
+        color: var(--navy);
+      }
+      .next-page {
+        break-before: page;
+        page-break-before: always;
+        margin-top: 0;
+      }
+      h3,
+      .title {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      .note {
+        margin: 0 0 2px;
+        font-size: 9.2pt;
+        font-style: italic;
+        color: var(--meta);
       }
     </style>
   </head>
   <body>
-    <main>
-      <h1>Tien Nguyen</h1>
-      <p class="role">Product Manager | Payments, consumer products, and applied AI</p>
-      <p class="contact">
-        Ho Chi Minh City ·
-        <a href="mailto:tiennguyentthao@gmail.com">tiennguyentthao@gmail.com</a>
-        ·
-        <a href="tel:+84963351586">+84 963 351 586</a>
-        ·
-        <a href="https://www.linkedin.com/in/tiennguyenthithao/"
-          >linkedin.com/in/tiennguyenthithao</a
+    <h1>Tien Nguyen</h1>
+    <p class="headline">
+      AI Product Lead | AI Product Manager | AI Platform PM | Technical Product Owner
+    </p>
+    <p class="focus">Eval-first AI platforms, AI agents, agent orchestration, fintech payments</p>
+    <p class="contact">
+      Ho Chi Minh City, Vietnam |
+      <a href="mailto:tiennguyentthao@gmail.com">tiennguyentthao@gmail.com</a> | +84 963 351 586<br />
+      <a href="https://www.linkedin.com/in/tiennguyenthithao">linkedin.com/in/tiennguyenthithao</a>
+      | <a href="https://github.com/tiennguyentt">github.com/tiennguyentt</a> |
+      <a href="https://tiennguyentt.github.io">tiennguyentt.github.io</a>
+    </p>
+
+    <h2>Summary</h2>
+    <p>
+      AI Product Lead with seven years in product across fintech, payments, insurance and consumer
+      products. I build AI platforms and agentic workflows with an eval-first approach: an agent or
+      model change ships only after it passes LLM evaluation, a human approval gate and a
+      verification gate. At Green SM, an enterprise EV mobility platform in 9 markets, I led product
+      for an agentic operations platform, a model gateway with fail-closed data rules, and AI
+      services for the payment, dispatch and fraud domains. Before that, I led an emergency PCI
+      payment gateway cutover across three live platforms.
+    </p>
+
+    <h2>Key results</h2>
+    <p class="note">
+      Green SM platform results. Some predate my start and are the baseline I build on.
+    </p>
+    <div class="nums1">
+      <p>
+        <strong class="g">Dispatch AI.</strong> <strong>86.88 s to 59.54 s</strong> dispatch ETA
+        error, bike; <strong>106.35 s to 71.61 s</strong>, car; <strong>11.3% lower</strong> actual
+        arrival time in Hanoi and <strong>8.5% lower</strong> in Ho Chi Minh City;
+        <strong>26.06% to 22.07%</strong> driver cancellations after accept, Hanoi.
+      </p>
+      <p>
+        <strong class="g">AI services and customers.</strong> <strong>207 ms to 7 ms</strong> pickup
+        ETA latency; <strong>40% to 32.5%</strong> pickup ETA error (MAPE);
+        <strong>170 to 3K TPS</strong> pickup ETA throughput;
+        <strong>6,000 calls a day</strong> scored by AI, up to 90% accuracy;
+        <strong>5 to 10 times</strong> faster merchant onboarding with AI menu extraction;
+        <strong>16.46% to 12.29%</strong> rider cancellation rate, Hanoi.
+      </p>
+    </div>
+
+    <h2>Skills</h2>
+    <ul class="skills">
+      <li>
+        <strong>Product management.</strong> 0-to-1 AI products, product strategy, roadmap,
+        prioritization, PRD, BRD, SRS, user stories, acceptance criteria, stakeholder management,
+        cross-functional delivery
+      </li>
+      <li>
+        <strong>AI platforms and agents.</strong> Multi-agent orchestration, agent design, RAG and
+        embeddings, model gateway, AI memory and retrieval, MCP and tool use, API requirements
+      </li>
+      <li>
+        <strong>AI evaluation and governance.</strong> LLM evaluation (evals), success criteria,
+        release gates, guardrails, human-in-the-loop approval, verification gates, audit logs,
+        simulation and replay, shadow mode, A/B testing, post-launch monitoring, LLM cost and
+        latency tradeoffs
+      </li>
+      <li>
+        <strong>Fintech and payments.</strong> PCI payment systems, payment gateway migration,
+        wallet, KYC/AML, insurance product flows
+      </li>
+      <li><strong>Product tools.</strong> Jira, Confluence, Figma, Notion, Slack, GitHub</li>
+      <li>
+        <strong>AI prototyping (AI-assisted coding).</strong> Claude Code, Codex, OpenAI API,
+        Whisper, Streamlit, Vercel, prompt and spec design
+      </li>
+    </ul>
+
+    <h2>Experience</h2>
+    <div class="job">
+      <h3>
+        Green SM<span class="dom"
+          >, enterprise EV mobility (9 markets, 16M monthly active ride-hailing users)</span
         >
-        ·
-        <a href="https://tiennguyentt.github.io/">tiennguyentt.github.io</a>
-      </p>
+      </h3>
+      <p class="title">Lead Product Owner, AI Platforms &amp; Agent Orchestration</p>
+      <p class="meta">Full-time | Jul 2026 - Present</p>
+      <ul>
+        <li>
+          Shipped shared AI services (model gateway, RAG and embeddings, decision logs, API
+          contracts) for <strong>7 AI platforms</strong> and <strong>7 application teams</strong>:
+          pricing, matching, dispatch, fraud, safety, personalization and merchant AI.
+        </li>
+        <li>
+          Launched an advisory-first agentic operations platform covering
+          <strong>4 upstream domains</strong>, built for
+          <strong>millions of trips and orders a day</strong>, <strong>30-second</strong> signal
+          freshness and <strong>100 ms</strong> entity lookup. Every action runs through approved
+          typed tools and needs policy checks and human approval.
+        </li>
+        <li>
+          Rolled out an agentic SDLC with <strong>6 agent roles</strong> and
+          <strong>4 risk tiers</strong>. The top two tiers need human approval.
+        </li>
+        <li>
+          Shipped a multi-agent analytics system where <strong>5 specialist agents</strong> answer
+          data questions through typed tools instead of raw Text-to-SQL. Agent work is released only
+          after an approval gate and a verification gate pass.
+        </li>
+        <li>
+          Ran agent release loops across <strong>4 autonomy stages</strong>. Every policy or model
+          change goes through simulation, replay, shadow mode, canary rollout and A/B tests first,
+          and is monitored for drift after launch.
+        </li>
+        <li>
+          Launched <strong>fail-closed</strong> model gateway routing that sends requests by data
+          sensitivity and weighs cost between frontier APIs and
+          <span class="nw">self-hosted</span> models. Raw personal data stays on self-hosted models.
+        </li>
+      </ul>
+    </div>
+    <div class="job next-page">
+      <h3>
+        Colonial Surety Company<span class="dom"
+          >, B2C and B2B insurtech, surety bonds, payments</span
+        >
+      </h3>
+      <p class="title">Product Engineering</p>
+      <p class="meta">Contract | Feb 2026 - Jul 2026</p>
+      <ul>
+        <li>
+          Led an emergency PCI payment cutover from Transax to CardPointe across
+          <strong>3 live platforms</strong> after the primary gateway shut down.
+        </li>
+        <li>
+          Designed <strong>7 insurance products</strong> in one application flow, with knockout
+          rules, shared claims and partial-failure cases.
+        </li>
+        <li>
+          Turned ambiguous CTO direction into a B2B single sign-on BRD for
+          <strong>2 user types</strong>.
+        </li>
+        <li>
+          Owned the controls on an agent-operated product workflow at a regulated US insurer. Traced
+          requirements back to source transcripts and required sign-off on changes.
+        </li>
+      </ul>
+    </div>
+    <div class="job">
+      <h3>Hoookie<span class="dom">, Web3 and fintech</span></h3>
+      <p class="title">Product Manager</p>
+      <p class="meta">Full-time | Vietnam | 2023-2026</p>
+      <ul>
+        <li>
+          Led requirements for a US cross-chain payments network with a
+          <strong>400 ms</strong> settlement target, a non-custodial wallet, KYC/AML and
+          fiat-to-crypto bridging.
+        </li>
+        <li>
+          Owned the roadmap for a prediction-market fund run by an autonomous AI agent. Defined its
+          model inputs, outputs and evaluation rubric, and scored predictions against ground truth
+          before release. A two-month backtest (simulated, not live) returned <strong>137%</strong>.
+        </li>
+        <li>
+          Shipped <strong>2 products</strong>, aVault and aLink, covering USDC strategies, a
+          mispricing terminal and a Telegram toolkit.
+        </li>
+      </ul>
+    </div>
+    <div class="job">
+      <h3>Olmo Technology<span class="dom">, social e-commerce</span></h3>
+      <p class="title">Product Owner</p>
+      <p class="meta">Full-time | 2022-2023</p>
+      <ul>
+        <li>
+          Raised bookings <strong>30%</strong> by reworking the mobile booking flow and cutting
+          payment time. Shipped livestream gifting and live booking.
+        </li>
+        <li>
+          Led a <strong>12-person</strong> Scrum team that launched a livestream app in
+          <strong>6 months</strong> and an e-commerce platform in <strong>4 months</strong>.
+        </li>
+        <li>Ran onsite customer discovery with sellers to shape personas and the backlog.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <h3>4/10 Fire Protection Trading Service<span class="dom">, ERP</span></h3>
+      <p class="title">Associate Product Manager</p>
+      <p class="meta">Full-time | 2019-2022</p>
+      <ul>
+        <li>
+          Built front-end ERP modules for <strong>6 months</strong>, then moved into business
+          analysis, resource management and quality control.
+        </li>
+      </ul>
+    </div>
 
-      <h2>Summary</h2>
-      <p class="summary">
-        Product manager and technical product owner with seven years across fintech, payments,
-        insurance, consumer products, and enterprise operations. At Colonial Surety, I led a PCI
-        payment gateway cutover across three live platforms. At Olmo, changes to mobile booking and
-        payment flows raised bookings 30%. At Green SM, I own requirements for agentic operations,
-        including ReAct agents, orchestration, and human approval before execution.
-      </p>
+    <h2>Selected projects</h2>
+    <ul class="proj">
+      <li>
+        <strong
+          >Knowledge Engine (<a href="https://github.com/tiennguyentt/knowledge-engine">code</a>,
+          <a href="https://tienntt-knowledge-engine.streamlit.app/">demo</a>).</strong
+        >
+        An agent-operated pipeline that turns meeting transcripts into a source-linked wiki. It
+        checks for conflicts, grades specs and requires human sign-off before engineering handoff.
+        It is a synthetic rebuild of a real workflow from my job.
+      </li>
+      <li>
+        <strong
+          >Agent plugins (<a href="https://github.com/tiennguyentt/agent-plugins">code</a>).</strong
+        >
+        Six plugins for Claude Code and Codex, including eval-writer, which turns quality
+        requirements into measurable success criteria and an evaluation design for LLM features.
+      </li>
+      <li>
+        <strong
+          >Sport Quant (<a href="https://github.com/tiennguyentt/sport-quant">code</a>,
+          <a href="https://tienntt-sport-quant.streamlit.app/">demo</a>).</strong
+        >
+        A prediction-market terminal where Elo and Dixon-Coles models score the edge. Deterministic
+        code caps each position at 1%, and the language model cannot override it.
+      </li>
+    </ul>
 
-      <h2>Experience</h2>
-
-      <article class="job">
-        <h3>Green SM - Technical Product Owner, Agent Orchestration &amp; Harness Engineering</h3>
-        <p class="meta">Agentic Ops Platform · Applied AI · Full-time · Jul 2026-Present</p>
-        <ul>
-          <li>
-            Own product requirements for an advisory-first Agentic Ops Platform. Fleet signals
-            inform anomaly detection and recommendations; proposed actions require policy checks and
-            human approval before execution.
-          </li>
-          <li>
-            Specify shared AI services and agent patterns, including a model gateway with
-            fail-closed data classification, RAG and embeddings, ReAct agents, multi-agent
-            orchestration, knowledge-graph tools, and auditable decision logs.
-          </li>
-          <li>
-            Define agent release and ops loops: agentic SDLC with gated remediation,
-            simulation/replay before policy or model changes, and an ops console for exceptions,
-            capacity, and decision history.
-          </li>
-        </ul>
-      </article>
-
-      <article class="job">
-        <h3>Colonial Surety Company - Product Engineering</h3>
-        <p class="meta">B2B fintech, insurance, payments · Contract · Feb 2026-Jul 2026</p>
-        <ul>
-          <li>
-            Traced requirements to source transcripts and required sign-off on changes in a
-            regulated US insurer.
-          </li>
-          <li>
-            Led an emergency PCI payment cutover from Transax to CardPointe across three live
-            platforms after the primary gateway shut down.
-          </li>
-          <li>
-            Designed seven insurance products in one flow (knockout rules, shared claims,
-            partial-failure cases). Wrote the B2B SSO BRD for two user types and partner sessions.
-          </li>
-        </ul>
-      </article>
-
-      <article class="job">
-        <h3>Hoookie - Product Manager</h3>
-        <p class="meta">Web3 and fintech · Full-time · Vietnam · 2023-2026</p>
-        <ul>
-          <li>
-            Led requirements for a US payments network targeting 400 ms cross-chain settlement,
-            including a non-custodial wallet with KYC/AML and fiat-to-crypto bridging.
-          </li>
-          <li>
-            Owned roadmap, backlog, and Scrum for an autonomous on-chain prediction-market fund. In
-            a two-month backtest, a simulated $10K portfolio reached $23.7K; these were not live
-            returns.
-          </li>
-          <li>
-            Shipped aVault and aLink (USDC strategies, token-gated mispricing terminal, Telegram
-            toolkit). Built the fund loop: score edge, cap risk, paper-trade, then settle scores.
-          </li>
-        </ul>
-      </article>
-
-      <article class="job">
-        <h3>Olmo Technology - Product Owner</h3>
-        <p class="meta">Social e-commerce · Full-time · 2022-2023</p>
-        <ul>
-          <li>
-            Raised bookings 30% by reworking mobile booking and cutting payment time. Shipped
-            livestream gifting and live-booking.
-          </li>
-          <li>
-            Led a 12-person Scrum team that launched a livestream app in 6 months and an e-commerce
-            platform in 4 months.
-          </li>
-        </ul>
-      </article>
-
-      <article class="job">
-        <h3>4/10 Fire Protection Trading Service - Associate Product Manager</h3>
-        <p class="meta">ERP · Full-time · 2019-2022</p>
-        <ul>
-          <li>
-            Built front-end ERP modules for 6 months, then moved from full-stack engineering into BA
-            and Associate Product Manager ownership of resource management and quality control.
-          </li>
-        </ul>
-      </article>
-
-      <h2>Skills</h2>
-      <div class="block">
-        <p>
-          <strong>AI systems:</strong> RAG, ReAct agents, multi-agent orchestration, persistent
-          memory, runtime controls
-        </p>
-        <p>
-          <strong>Governance:</strong> human-in-the-loop, evaluation thresholds, evidence checks,
-          decision logs
-        </p>
-        <p>
-          <strong>Product:</strong> roadmap, backlog, Scrum, BRD, SRS, PRD, acceptance checks,
-          stakeholder workshops
-        </p>
-        <p><strong>Domains:</strong> B2B fintech, insurance, payments, enterprise operations</p>
-        <p><strong>Delivery:</strong> pilots, integrations, production rollout, PCI cutovers</p>
-      </div>
-
-      <h2>Projects</h2>
-      <div class="block">
-        <p>
-          <strong>Gelato.</strong> In-progress design mapping agent routing, checks, and human
-          approval.
-        </p>
-        <p>
-          <strong>Knowledge Engine.</strong> Meeting notes to sourced wiki; conflict flags; graded
-          specs; human sign-off before engineering.
-        </p>
-        <p>
-          <strong>Recon.</strong> Daily research reports with sources and scores for relevance,
-          credibility, and predictive weight.
-        </p>
-      </div>
-
-      <h2>Education</h2>
-      <div class="block">
-        <p>Anthropic Claude Code and Agent Skills - 2026</p>
-        <p>Product School AI Product Certification - 2025</p>
-        <p>CoderSchool Full Stack Developer - 2019</p>
-        <p>HCMC University of Education, BA English - 2014</p>
-      </div>
-    </main>
+    <h2>Education and certifications</h2>
+    <ul>
+      <li>Anthropic: Claude Code 101, AI Fluency, Agent Skills, Subagents, 2026</li>
+      <li>Product School: AI Product Certification, 2025</li>
+      <li>CoderSchool: Full Stack Software Developer, 2019</li>
+      <li>Ho Chi Minh City University of Education: BA in English, 2014</li>
+    </ul>
   </body>
 </html>

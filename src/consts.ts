@@ -4,11 +4,11 @@ export const SITE = {
   locale: 'en',
   title: 'Tien Nguyen',
   description:
-    'Tien Nguyen is a product manager and technical product owner working on payments, booking, and agentic operations in Ho Chi Minh City.',
+    'AI Product Lead with seven years in product across fintech, payments, insurance and consumer products. Builds AI platforms and agentic workflows with an eval-first approach.',
   rssDescription: 'Notes and case studies from Tien Nguyen.',
   ogImage: '/og/site/portfolio.png',
   author: 'Tien Nguyen',
-  footerText: 'Tien Nguyen · Product management and applied AI',
+  footerText: 'Tien Nguyen · AI Product Lead',
 } as const;
 
 export const RESUME_PDF = '/Tien-Nguyen-CV.pdf' as const;
