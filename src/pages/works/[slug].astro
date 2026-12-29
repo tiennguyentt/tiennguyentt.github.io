@@ -12,6 +12,17 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+
+const orderedWorks = (await getCollection('works')).sort(
+  (a, b) => (a.data.order ?? 999) - (b.data.order ?? 999),
+);
+const currentIndex = orderedWorks.findIndex((work) => work.id === entry.id);
+const nextWork =
+  orderedWorks.length > 1 ? orderedWorks[(currentIndex + 1) % orderedWorks.length] : undefined;
+
+const appHost = entry.data.link
+  ? entry.data.link.replace(/^https?:\/\//, '').replace(/\/$/, '')
+  : '';
 ---
 
 <BaseLayout
@@ -22,6 +33,9 @@ const { Content } = await render(entry);
 >
   <article data-pagefind-body>
     <header class="page-head section article-head">
+      <p class="work-back">
+        <a href={withBase('/works/')}>{t('work.backToWork')}</a>
+      </p>
       <p class="eyebrow">{t('work.eyebrow')}</p>
       <h1>{entry.data.title}</h1>
       <p class="lead">{entry.data.description}</p>
@@ -31,29 +45,26 @@ const { Content } = await render(entry);
         >
         <span>{entry.data.tech.join(' / ')}</span>
       </div>
-      <div class="action-row">
-        {
-          entry.data.link && (
-            <a class="button" href={entry.data.link}>
-              {t('work.visit')}
-            </a>
-          )
-        }
-        {
-          entry.data.repo && (
-            <a class="text-link" href={entry.data.repo}>
-              {t('work.repository')}
-            </a>
-          )
-        }
-      </div>
-      {entry.data.link && <p>If the app is asleep, use its wake-up button.</p>}
+      {
+        entry.data.link && (
+          <p class="work-app-url">
+            <a href={entry.data.link}>{appHost}</a>
+          </p>
+        )
+      }
+      {
+        entry.data.repo && (
+          <p class="work-app-url">
+            <a href={entry.data.repo}>{t('work.repository')}</a>
+          </p>
+        )
+      }
       {
         entry.data.thumbnail && (
           <Image
             class="article-image"
             src={entry.data.thumbnail}
-            alt=""
+            alt={`${entry.data.title} app`}
             widths={[720, 1040, 1400]}
             sizes="(min-width: 900px) 72rem, 100vw"
           />
@@ -72,5 +83,14 @@ const { Content } = await render(entry);
         <Content />
       </div>
     </div>
+    {
+      nextWork && (
+        <p class="section work-next">
+          <a href={withBase(`/works/${nextWork.id}/`)}>
+            {t('work.nextCase', { title: nextWork.data.title })}
+          </a>
+        </p>
+      )
+    }
   </article>
 </BaseLayout>

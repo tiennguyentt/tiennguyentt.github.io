@@ -8,7 +8,12 @@ import { remarkReadingTime } from './remark-reading-time.mjs';
 export default defineConfig({
   site: 'https://tiennguyentt.github.io',
   base: '/',
-  integrations: [mdx(), sitemap()],
+  integrations: [
+    mdx(),
+    sitemap({
+      filter: (page) => !page.includes('/blog') && !page.includes('/search'),
+    }),
+  ],
   markdown: {
     processor: unified({
       remarkPlugins: [remarkReadingTime],

@@ -1,0 +1,360 @@
+html.layout-home {
+  scroll-padding-top: 4.5rem;
+}
+
+.layout-home .site-header__inner,
+.layout-home .site-footer {
+  width: min(860px, calc(100% - 3rem));
+}
+
+.layout-home .site-header__inner {
+  display: flex;
+  grid-template-columns: none;
+  justify-content: space-between;
+}
+
+.layout-home .brand {
+  gap: 0.6rem;
+}
+
+.layout-home .brand-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.layout-home .site-nav {
+  justify-content: flex-end;
+  margin-left: auto;
+  gap: 1.15rem;
+}
+
+.layout-home .site-nav a {
+  font-size: 0.8rem;
+}
+
+.layout-home .site-footer {
+  padding-block: 2.25rem 2.75rem;
+}
+
+.folio-wrap {
+  width: min(860px, calc(100% - 3rem));
+  margin-inline: auto;
+}
+
+.folio-hero {
+  padding: 3.5rem 0 2.75rem;
+}
+
+.folio-eyebrow {
+  margin: 0 0 0.85rem;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.folio-hero h1 {
+  max-width: 16ch;
+  margin: 0 0 1rem;
+  font-size: clamp(2.15rem, 5vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+.folio-sub {
+  max-width: 36rem;
+  margin: 0 0 1.75rem;
+  color: var(--color-muted);
+  font-size: 1.15rem;
+  font-style: normal;
+  line-height: 1.55;
+}
+
+.folio-stats {
+  display: flex;
+  max-width: 38rem;
+  margin: 0 0 1.75rem;
+  overflow: hidden;
+  border: 1.5px solid color-mix(in srgb, var(--color-signal) 55%, transparent);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+}
+
+.folio-stat {
+  flex: 1;
+  min-width: 0;
+  padding: 1.05rem 1.15rem;
+  border-right: 1px solid var(--color-line);
+}
+
+.folio-stat:last-child {
+  border-right: 0;
+}
+
+.folio-stat dt {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.folio-stat dd {
+  margin: 0.3rem 0 0;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.35;
+}
+
+.folio-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.folio-links .button {
+  min-height: 2.75rem;
+}
+
+.folio-section {
+  padding: 2.5rem 0;
+}
+
+.folio-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1.35rem;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.folio-label::after {
+  flex: 1;
+  height: 1px;
+  background: var(--color-line);
+  content: '';
+}
+
+.folio-cases {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.folio-card {
+  padding: 1.4rem 1.6rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background: var(--color-surface);
+}
+
+.folio-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.folio-card h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.folio-card__sub {
+  margin: 0.3rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.92rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.folio-card__year {
+  flex-shrink: 0;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+}
+
+.folio-card p,
+.folio-note {
+  max-width: 68ch;
+}
+
+.folio-card p {
+  margin: 0 0 0.85rem;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.folio-card p:last-child {
+  margin-bottom: 0;
+}
+
+.folio-note {
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.folio-metrics {
+  display: flex;
+  margin: 0 0 0.9rem;
+  overflow: hidden;
+  border: 1.5px solid color-mix(in srgb, var(--color-signal) 55%, transparent);
+  border-radius: 0.65rem;
+  background: var(--color-bg);
+}
+
+.folio-metric {
+  flex: 1;
+  min-width: 0;
+  padding: 0.75rem 1rem;
+  border-right: 1px solid var(--color-line);
+}
+
+.folio-metric:last-child {
+  border-right: 0;
+}
+
+.folio-metric dt {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.folio-metric dd {
+  margin: 0.25rem 0 0;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.35;
+}
+
+.folio-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.folio-chip {
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.35rem;
+  background: var(--color-bg);
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+.folio-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.9rem;
+}
+
+.folio-skills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.folio-skill h3 {
+  margin: 0 0 0.75rem;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.folio-skill .folio-chips {
+  gap: 0.4rem;
+}
+
+.folio-skill .folio-chip {
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.folio-about {
+  max-width: 40rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.folio-about p {
+  margin: 0 0 1rem;
+}
+
+.folio-about p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 760px) {
+  .folio-stats,
+  .folio-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: none;
+  }
+
+  .folio-stat,
+  .folio-metric {
+    border-right: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .folio-stat:nth-child(2n),
+  .folio-metric:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .folio-stat:nth-last-child(-n + 2),
+  .folio-metric:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .folio-skills {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .folio-hero h1 {
+    max-width: none;
+  }
+
+  .folio-card {
+    padding: 1.25rem 1.15rem;
+  }
+}

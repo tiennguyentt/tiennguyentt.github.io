@@ -28,5 +28,4 @@ Predictive weight records how strongly a signal counts in later reports. Each re
 
 ## Outcome
 
-- Hosted app: [tienntt-recon.streamlit.app](https://tienntt-recon.streamlit.app/)
 - Each report shows the item's relevance, source credibility, and predictive weight.

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tiennguyentt.github.io/sitemap-index.xml

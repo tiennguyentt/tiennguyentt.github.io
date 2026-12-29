@@ -7,6 +7,7 @@ tech:
   - Spec grading
   - Streamlit
 link: https://tienntt-knowledge-engine.streamlit.app/
+thumbnail: ./knowledge-engine.png
 order: 1
 publishDate: 2026-06-15
 ---
@@ -31,7 +32,6 @@ Agent skills and subagents handle the steps. Source links and the reviewed chang
 
 ## Outcome
 
-- Hosted app: [tienntt-knowledge-engine.streamlit.app](https://tienntt-knowledge-engine.streamlit.app/)
 - Requirements and acceptance criteria retain links to the meeting notes they came from.
 - I use the same source checks and approval step in my other agent projects.
 

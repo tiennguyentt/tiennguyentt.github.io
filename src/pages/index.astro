@@ -1,44 +1,169 @@
 ---
+import '../styles/home.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StructuredData from '../components/StructuredData.astro';
-import ProductScene from '../components/ProductScene.astro';
-import { getCollection } from 'astro:content';
 import { withBase } from '../lib/url';
-import { RESUME_PAGE, SITE } from '../consts';
-import { t } from '../i18n';
+import { PAGE_DESCRIPTION, RESUME_PAGE, SITE, SOCIAL_LINKS } from '../consts';
 
-const works = (await getCollection('works')).sort((a, b) => {
-  const byOrder = (a.data.order ?? 999) - (b.data.order ?? 999);
-  return byOrder || b.data.publishDate.getTime() - a.data.publishDate.getTime();
-});
+const linkedInHref = SOCIAL_LINKS.find((link) => link.icon === 'linkedin')?.href;
 
-const hosted = works.filter((w) => w.data.link);
-const gelato = works.find((w) => w.id.startsWith('gelato'));
+const stats = [
+  { value: '7', label: 'AI platforms' },
+  { value: '3', label: 'Live platforms in PCI cutover' },
+  { value: '+30%', label: 'bookings at Olmo' },
+  { value: '16M', label: 'Green SM monthly users' },
+] as const;
 
-const demos = [
-  ...hosted.map((work) => {
-    const kind = work.id.includes('knowledge')
-      ? ('knowledge' as const)
-      : work.id.includes('sport')
-        ? ('sport' as const)
-        : ('recon' as const);
-    return {
-      kind,
-      title: work.data.title,
-      href: work.data.link!,
-      external: true,
-    };
-  }),
-  ...(gelato
-    ? [
-        {
-          kind: 'gelato' as const,
-          title: 'Gelato',
-          href: withBase(`/works/${gelato.id}/`),
-          external: false,
-        },
-      ]
-    : []),
+const skills = [
+  {
+    title: 'Product management',
+    items: [
+      '0-to-1 AI products',
+      'Product strategy',
+      'Roadmap',
+      'Prioritization',
+      'PRD',
+      'BRD',
+      'SRS',
+      'User stories',
+      'Acceptance criteria',
+      'Stakeholder management',
+      'Cross-functional delivery',
+    ],
+  },
+  {
+    title: 'AI platforms and agents',
+    items: [
+      'Multi-agent orchestration',
+      'Agent design',
+      'RAG and embeddings',
+      'Model gateway',
+      'AI memory and retrieval',
+      'MCP and tool use',
+      'API requirements',
+    ],
+  },
+  {
+    title: 'AI evaluation and governance',
+    items: [
+      'LLM evaluation',
+      'Success criteria',
+      'Release gates',
+      'Guardrails',
+      'Human-in-the-loop approval',
+      'Verification gates',
+      'Audit logs',
+      'Simulation and replay',
+      'Shadow mode',
+      'A/B testing',
+      'Post-launch monitoring',
+      'LLM cost and latency tradeoffs',
+    ],
+  },
+  {
+    title: 'Fintech and payments',
+    items: [
+      'PCI payment systems',
+      'Payment gateway migration',
+      'Wallet',
+      'KYC/AML',
+      'Insurance product flows',
+    ],
+  },
+  {
+    title: 'Product tools',
+    items: ['Jira', 'Confluence', 'Figma', 'Notion', 'Slack', 'GitHub'],
+  },
+  {
+    title: 'AI prototyping',
+    items: [
+      'Claude Code',
+      'Codex',
+      'OpenAI API',
+      'Whisper',
+      'Streamlit',
+      'Vercel',
+      'Prompt and spec design',
+    ],
+  },
+] as const;
+
+const cases = [
+  {
+    id: 'green-sm',
+    title: 'Agentic operations at Green SM',
+    subtitle: 'Shared AI services and eval-first agent orchestration',
+    year: '2026',
+    paragraphs: [
+      'I shipped shared AI services (model gateway, RAG and embeddings, decision logs, API contracts) for 7 AI platforms and 7 application teams: pricing, matching, dispatch, fraud, safety, personalization and merchant AI.',
+      'I launched an advisory-first agentic operations platform covering 4 upstream domains. Every action runs through approved typed tools and needs policy checks and human approval. Agent work is released only after an approval gate and a verification gate pass.',
+    ],
+    metrics: [
+      { value: '207 ms to 7 ms', label: 'pickup ETA latency' },
+      { value: '170 to 3K TPS', label: 'pickup ETA throughput' },
+      { value: '86.88 s to 59.54 s', label: 'dispatch ETA error' },
+    ],
+    note: 'Green SM platform results. Some predate my start and are the baseline I build on.',
+    chips: ['Model gateway', 'RAG', 'Agent orchestration', 'Eval gates', 'Fail-closed routing'],
+    links: [{ href: withBase(RESUME_PAGE), label: 'See results in resume' }] as {
+      href: string;
+      label: string;
+      external?: boolean;
+      primary?: boolean;
+    }[],
+  },
+  {
+    id: 'knowledge-engine',
+    title: 'Knowledge Engine',
+    subtitle: 'From meeting notes to a reviewed spec',
+    year: '2026',
+    paragraphs: [
+      'An agent-operated pipeline that turns meeting transcripts into a source-linked wiki. It checks for conflicts, grades specs and requires human sign-off before engineering handoff. It is a synthetic rebuild of a real workflow from my job.',
+    ],
+    metrics: [],
+    note: '',
+    chips: ['Multi-model agents', 'Source-linked wiki', 'Spec grading', 'Streamlit'],
+    links: [
+      {
+        href: withBase('/works/knowledge-engine/'),
+        label: 'Read the case study',
+        primary: true,
+      },
+    ],
+  },
+  {
+    id: 'sport-quant',
+    title: 'Sport Quant',
+    subtitle: 'Prediction-market research with a 1% position cap',
+    year: '2025',
+    paragraphs: [
+      'Elo and Dixon-Coles models score the edge. Deterministic code caps each position at 1%, and the language model cannot override it.',
+    ],
+    metrics: [],
+    note: '',
+    chips: ['Elo / Dixon-Coles', 'Fractional Kelly', 'Risk gates', 'Streamlit'],
+    links: [{ href: withBase('/works/sport-quant/'), label: 'Read the case study', primary: true }],
+  },
+  {
+    id: 'agent-plugins',
+    title: 'Agent plugins',
+    subtitle: 'Eval-writer and tools for Claude Code and Codex',
+    year: '2026',
+    paragraphs: [
+      'Six plugins for Claude Code and Codex, including eval-writer, which turns quality requirements into measurable success criteria and an evaluation design for LLM features.',
+    ],
+    metrics: [],
+    note: '',
+    chips: ['Claude Code', 'Codex', 'Eval-writer', 'Success criteria'],
+    links: [
+      {
+        href: 'https://github.com/tiennguyentt/agent-plugins',
+        label: 'View the code',
+        external: true,
+        primary: true,
+      },
+    ],
+  },
 ];
 
 const site = Astro.site ?? new URL(Astro.url.origin);
@@ -67,74 +192,137 @@ const personSchema = {
 };
 ---
 
-<BaseLayout title="AI Product Lead" description={SITE.description}>
+<BaseLayout title="AI Product Lead" description={PAGE_DESCRIPTION.home} home>
   <StructuredData slot="head" schema={personSchema} />
 
-  <section class="hero hero--role section">
-    <p class="kicker">Tien Nguyen · Ho Chi Minh City</p>
-    <h1>AI Product Lead</h1>
-    <p class="lead">Eval-first AI platforms, AI agents, agent orchestration, fintech payments</p>
-    <div class="action-row" aria-label={t('home.primaryLinks')}>
-      <a class="button" href={withBase(RESUME_PAGE)}>View resume</a>
-      <a class="button button--ghost" href={withBase('/works/')}>Selected work</a>
-      <a class="text-link" href="https://www.linkedin.com/in/tiennguyenthithao/">LinkedIn</a>
-    </div>
-    <dl class="proof-row" aria-label="Career highlights">
-      <div>
-        <dt>+30% bookings</dt>
-        <dd>Reworked mobile booking and payment flows at Olmo</dd>
-      </div>
-      <div>
-        <dt>PCI cutover</dt>
-        <dd>Moved three live Colonial platforms from Transax to CardPointe</dd>
-      </div>
-      <div>
-        <dt>7 AI platforms</dt>
-        <dd>Shipped shared AI services for 7 AI platforms and 7 application teams at Green SM</dd>
-      </div>
-    </dl>
-  </section>
-
-  <section class="section demos-band" aria-label="Selected personal work">
-    <div class="demos-intro">
-      <p class="kicker">Personal work</p>
-      <h2>Projects you can open</h2>
-      <p class="lead">Open a project. If a Streamlit app is asleep, use its wake-up button.</p>
-    </div>
-    <div class="demo-sheet">
-      <div class="demo-grid">
+  <header class="folio-hero">
+    <div class="folio-wrap">
+      <p class="folio-eyebrow">
+        AI Product Lead · AI platforms · Agent orchestration · Fintech payments
+      </p>
+      <h1>Shipping AI platforms with eval-first release gates.</h1>
+      <p class="folio-sub">
+        I lead product for shared AI services and an advisory-first agentic operations platform at
+        Green SM. A change ships only after it passes LLM evaluation, a human approval gate and a
+        verification gate.
+      </p>
+      <dl class="folio-stats" aria-label="Selected results">
         {
-          demos.map((demo) => (
+          stats.map((stat) => (
+            <div class="folio-stat">
+              <dt>{stat.value}</dt>
+              <dd>{stat.label}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <div class="folio-links">
+        <a class="button" href={withBase(RESUME_PAGE)}>View resume</a>
+        {
+          linkedInHref && (
             <a
-              class={`demo-card demo-card--${demo.kind}`}
-              href={demo.href}
-              target={demo.external ? '_blank' : undefined}
-              rel={demo.external ? 'noopener noreferrer' : undefined}
-              aria-label={`${demo.title}. ${demo.external ? 'Open app' : 'Read project'}`}
+              class="button button--ghost"
+              href={linkedInHref}
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <div class="demo-card__visual">
-                <ProductScene kind={demo.kind} />
-              </div>
-              <div class="demo-card__bar">
-                <span>{demo.title}</span>
-                <span>{demo.external ? 'Open app' : 'Read project'}</span>
-              </div>
+              LinkedIn
             </a>
+          )
+        }
+      </div>
+    </div>
+  </header>
+
+  <section class="folio-section" id="cases" aria-labelledby="cases-label">
+    <div class="folio-wrap">
+      <h2 class="folio-label" id="cases-label">Case studies</h2>
+      <div class="folio-cases">
+        {
+          cases.map((entry) => (
+            <article class="folio-card" id={entry.id}>
+              <div class="folio-card__head">
+                <div>
+                  <h3>{entry.title}</h3>
+                  <p class="folio-card__sub">{entry.subtitle}</p>
+                </div>
+                <p class="folio-card__year">{entry.year}</p>
+              </div>
+              {entry.paragraphs.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+              {entry.metrics.length > 0 && (
+                <dl class="folio-metrics" aria-label="Green SM platform results">
+                  {entry.metrics.map((metric) => (
+                    <div class="folio-metric">
+                      <dt>{metric.value}</dt>
+                      <dd>{metric.label}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              {entry.note && <p class="folio-note">{entry.note}</p>}
+              <div class="folio-chips">
+                {entry.chips.map((chip) => (
+                  <span class="folio-chip">{chip}</span>
+                ))}
+              </div>
+              {entry.links.length > 0 && (
+                <div class="folio-card__links">
+                  {entry.links.map((link) => (
+                    <a
+                      class:list={['button', !link.primary && 'button--ghost']}
+                      href={link.href}
+                      target={link.external ? '_blank' : undefined}
+                      rel={link.external ? 'noopener noreferrer' : undefined}
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </article>
           ))
         }
       </div>
     </div>
   </section>
 
-  <section class="section contact-band" aria-labelledby="contact-head">
-    <p class="kicker">Contact</p>
-    <h2 id="contact-head">Get in touch</h2>
-    <div class="action-row">
-      <a class="button" href="mailto:tiennguyentthao@gmail.com">Email</a>
-      <a class="button button--ghost" href="https://www.linkedin.com/in/tiennguyenthithao/"
-        >LinkedIn</a
-      >
-      <a class="text-link" href={withBase(RESUME_PAGE)}>View resume</a>
+  <section class="folio-section" id="skills" aria-labelledby="skills-label">
+    <div class="folio-wrap">
+      <h2 class="folio-label" id="skills-label">Skills</h2>
+      <div class="folio-skills">
+        {
+          skills.map((group) => (
+            <div class="folio-card folio-skill">
+              <h3>{group.title}</h3>
+              <div class="folio-chips">
+                {group.items.map((item) => (
+                  <span class="folio-chip">{item}</span>
+                ))}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="folio-section" id="about" aria-labelledby="about-label">
+    <div class="folio-wrap">
+      <h2 class="folio-label" id="about-label">About</h2>
+      <div class="folio-about">
+        <p>
+          AI Product Lead with seven years in product across fintech, payments, insurance and
+          consumer products.
+        </p>
+        <p>
+          At Green SM, an enterprise EV mobility platform in 9 markets, I led product for an agentic
+          operations platform, a model gateway with fail-closed data rules, and AI services for the
+          payment, dispatch and fraud domains. Before that, I led an emergency PCI payment gateway
+          cutover across three live platforms at Colonial Surety.
+        </p>
+      </div>
     </div>
   </section>
 </BaseLayout>

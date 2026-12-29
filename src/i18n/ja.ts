@@ -85,6 +85,8 @@ export const ja: UIStrings = {
   'work.visit': 'プロジェクトを見る',
   'work.repository': 'リポジトリを見る',
   'work.stackEyebrow': '技術構成',
+  'work.backToWork': '制作物に戻る',
+  'work.nextCase': '次: {title}',
 
   // About
   'about.title': 'プロフィール',
