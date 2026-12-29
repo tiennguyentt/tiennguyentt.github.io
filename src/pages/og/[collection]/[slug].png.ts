@@ -22,9 +22,8 @@ export const getStaticPaths = (async () => {
     {
       params: { collection: 'site', slug: 'portfolio' },
       props: {
-        title: 'Product work, from requirements to release.',
-        description:
-          'Tien Nguyen works across payments, consumer products, and agentic operations.',
+        title: 'AI Product Lead',
+        description: 'Eval-first AI platforms, AI agents, agent orchestration, fintech payments.',
         kind: 'Portfolio',
       } satisfies OgProps,
     },
